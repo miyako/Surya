@@ -1,0 +1,939 @@
+{
+	"_method_": {},
+	"_SuryaCodec": {
+		"error()": {
+			"Syntax": "**.error**( *code* : Text; *message* : Text; *details* : Object )->result : Object",
+			"Params": [
+				[
+					"code",
+					"Text",
+					"->"
+				],
+				[
+					"message",
+					"Text",
+					"->"
+				],
+				[
+					"details",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"known()": {
+			"Syntax": "**.known**( *code* : Text )->known : Boolean",
+			"Params": [
+				[
+					"code",
+					"Text",
+					"->"
+				],
+				[
+					"known",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"process()": {
+			"Syntax": "**.process**( *process* : Object )->result : Object",
+			"Params": [
+				[
+					"process",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"envelope()": {
+			"Syntax": "**.envelope**( *body* : Object )->result : Object",
+			"Params": [
+				[
+					"body",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"parse()": {
+			"Syntax": "**.parse**( *text* : Text )->object : Object",
+			"Params": [
+				[
+					"text",
+					"Text",
+					"->"
+				],
+				[
+					"object",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		}
+	},
+	"_SuryaServer": {
+		"exchange()": {
+			"Syntax": "**.exchange**( *request* : Object; *shouldStop* : Object; *timeoutMs* : Real )->envelope : Object",
+			"Params": [
+				[
+					"request",
+					"Object",
+					"->"
+				],
+				[
+					"shouldStop",
+					"Object",
+					"->"
+				],
+				[
+					"timeoutMs",
+					"Real",
+					"->"
+				],
+				[
+					"envelope",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"send()": {
+			"Syntax": "**.send**( *method* : Text; *path* : Text; *body* : Object; *timeout* : Real )->result : Object",
+			"Params": [
+				[
+					"method",
+					"Text",
+					"->"
+				],
+				[
+					"path",
+					"Text",
+					"->"
+				],
+				[
+					"body",
+					"Object",
+					"->"
+				],
+				[
+					"timeout",
+					"Real",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"stop()": {
+			"Syntax": "**.stop**( *graceMs* : Integer )->result : Object",
+			"Params": [
+				[
+					"graceMs",
+					"Integer",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"start()": {
+			"Syntax": "**.start**( *cli* : cs.Surya._CLI; *arguments* : Collection; *secrets* : Object; *signature* : Text; *timeoutMs* : Real )->result : Object",
+			"Params": [
+				[
+					"cli",
+					"cs.Surya._CLI",
+					"->"
+				],
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"secrets",
+					"Object",
+					"->"
+				],
+				[
+					"signature",
+					"Text",
+					"->"
+				],
+				[
+					"timeoutMs",
+					"Real",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"serves()": {
+			"Syntax": "**.serves**( *signature* : Text )->serves : Boolean",
+			"Params": [
+				[
+					"signature",
+					"Text",
+					"->"
+				],
+				[
+					"serves",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"publish()": {
+			"Syntax": "**.publish**( *values* : Object )",
+			"Params": [
+				[
+					"values",
+					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"get state()": {
+			"Syntax": "**.get state**()->state : Object",
+			"Params": [
+				[
+					"state",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		}
+	},
+	"_Process": {
+		"execute()": {
+			"Syntax": "**.execute**( *file* : 4D.File; *arguments* : Collection )->result : Object",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"run()": {
+			"Syntax": "**.run**( *file* : 4D.File; *arguments* : Collection; *settings* : Object )->result : Object",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"settings",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"quote()": {
+			"Syntax": "**.quote**( *argument* : Text )->quoted : Text",
+			"Params": [
+				[
+					"argument",
+					"Text",
+					"->"
+				],
+				[
+					"quoted",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		}
+	},
+	"cs.Surya": {
+		"_CLI": {
+			"new()": {
+				"Syntax": "**.new**( *executableName* : Text; *target* : Text )",
+				"Params": [
+					[
+						"executableName",
+						"Text",
+						"->"
+					],
+					[
+						"target",
+						"Text",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Surya": {
+			"new()": {
+				"Syntax": "**.new**( *options* : Object )",
+				"Params": [
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		}
+	},
+	"_CLI": {
+		"execute()": {
+			"Syntax": "**.execute**( *arguments* : Collection )->result : Object",
+			"Params": [
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"resolve()": {
+			"Syntax": "**.resolve**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"run()": {
+			"Syntax": "**.run**( *arguments* : Collection; *settings* : Object )->result : Object",
+			"Params": [
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"settings",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get compiled()": {
+			"Syntax": "**.get compiled**()->compiled : Boolean",
+			"Params": [
+				[
+					"compiled",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"target": {
+			"Syntax": "target : Text"
+		},
+		"executableName": {
+			"Syntax": "executableName : Text"
+		}
+	},
+	"_SuryaJobs": {
+		"discard()": {
+			"Syntax": "**.discard**( *path* : Text )",
+			"Params": [
+				[
+					"path",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"active()": {
+			"Syntax": "**.active**()->ids : Collection",
+			"Params": [
+				[
+					"ids",
+					"Collection",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"terminate()": {
+			"Syntax": "**.terminate**( *waitMs* : Integer )->summary : Object",
+			"Params": [
+				[
+					"waitMs",
+					"Integer",
+					"->"
+				],
+				[
+					"summary",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"cancel()": {
+			"Syntax": "**.cancel**( *jobId* : Text )->cancelled : Boolean",
+			"Params": [
+				[
+					"jobId",
+					"Text",
+					"->"
+				],
+				[
+					"cancelled",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get()": {
+			"Syntax": "**.get**( *jobId* : Text )->summary : Object",
+			"Params": [
+				[
+					"jobId",
+					"Text",
+					"->"
+				],
+				[
+					"summary",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"register()": {
+			"Syntax": "**.register**( *jobId* : Text; *worker* : Text; *folder* : Text )->accepted : Boolean",
+			"Params": [
+				[
+					"jobId",
+					"Text",
+					"->"
+				],
+				[
+					"worker",
+					"Text",
+					"->"
+				],
+				[
+					"folder",
+					"Text",
+					"->"
+				],
+				[
+					"accepted",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"stopRequested()": {
+			"Syntax": "**.stopRequested**( *jobId* : Text )->stop : Boolean",
+			"Params": [
+				[
+					"jobId",
+					"Text",
+					"->"
+				],
+				[
+					"stop",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"awaitTurn()": {
+			"Syntax": "**.awaitTurn**( *jobId* : Text )->ready : Boolean",
+			"Params": [
+				[
+					"jobId",
+					"Text",
+					"->"
+				],
+				[
+					"ready",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"finish()": {
+			"Syntax": "**.finish**( *jobId* : Text; *result* : Object )",
+			"Params": [
+				[
+					"jobId",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"get registry()": {
+			"Syntax": "**.get registry**()->registry : Object",
+			"Params": [
+				[
+					"registry",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		}
+	},
+	"Surya": {
+		"verifyModel()": {
+			"Syntax": "**.verifyModel**( *model* : Text )->result : Object",
+			"Params": [
+				[
+					"model",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"stopServer()": {
+			"Syntax": "**.stopServer**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"convertAsync()": {
+			"Syntax": "**.convertAsync**( *source* : Variant; *options* : Object; *callback* : Object )->job : Object",
+			"Params": [
+				[
+					"source",
+					"Variant",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"callback",
+					"Object",
+					"->"
+				],
+				[
+					"job",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"convertFolder()": {
+			"Syntax": "**.convertFolder**( *folder* : 4D.Folder; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"folder",
+					"4D.Folder",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"cancel()": {
+			"Syntax": "**.cancel**( *jobId* : Text )->result : Object",
+			"Params": [
+				[
+					"jobId",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"convertBatch()": {
+			"Syntax": "**.convertBatch**( *files* : Collection; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"files",
+					"Collection",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"ocrBatch()": {
+			"Syntax": "**.ocrBatch**( *files* : Collection; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"files",
+					"Collection",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"ocrStream()": {
+			"Syntax": "**.ocrStream**( *stream* : 4D.FileHandle; *filename* : Text; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"stream",
+					"4D.FileHandle",
+					"->"
+				],
+				[
+					"filename",
+					"Text",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"layoutFile()": {
+			"Syntax": "**.layoutFile**( *file* : 4D.File; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"terminate()": {
+			"Syntax": "**.terminate**( *timeoutMs* : Integer )->result : Object",
+			"Params": [
+				[
+					"timeoutMs",
+					"Integer",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"getJob()": {
+			"Syntax": "**.getJob**( *jobId* : Text )->result : Object",
+			"Params": [
+				[
+					"jobId",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"version()": {
+			"Syntax": "**.version**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"models()": {
+			"Syntax": "**.models**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"blockFile()": {
+			"Syntax": "**.blockFile**( *file* : 4D.File; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"startServer()": {
+			"Syntax": "**.startServer**( *options* : Object )->result : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"fetchModel()": {
+			"Syntax": "**.fetchModel**( *options* : Object )->result : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"convertFile()": {
+			"Syntax": "**.convertFile**( *file* : 4D.File; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"capabilities()": {
+			"Syntax": "**.capabilities**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"ocrBlob()": {
+			"Syntax": "**.ocrBlob**( *blob* : Variant; *filename* : Text; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"blob",
+					"Variant",
+					"->"
+				],
+				[
+					"filename",
+					"Text",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"ocrFile()": {
+			"Syntax": "**.ocrFile**( *file* : 4D.File; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"serverStatus": {
+			"Syntax": "serverStatus : Object"
+		},
+		"settings": {
+			"Syntax": "settings : Object"
+		}
+	}
+}

@@ -1,0 +1,25 @@
+Surya for 4D - third-party notices
+
+The surya-cli executable contains or is derived from the following projects.
+Their licenses are in this folder.
+
+  llama.cpp, ggml, mtmd (b9037)   MIT             llama.cpp-LICENSE.txt
+  nlohmann/json                   MIT             nlohmann-json-LICENSE.txt
+  cpp-httplib                     MIT             cpp-httplib-LICENSE.txt
+  stb_image, stb_image_resize2    MIT or public domain   stb-LICENSE.txt
+  miniaudio                       public domain or MIT-0 miniaudio-LICENSE.txt
+  Surya (v0.24.1)                 Apache-2.0      surya-LICENSE.txt
+
+From Surya (https://github.com/datalab-to/surya) this component adapts the
+recognition prompts, the layout grammar and the output parsing, table and
+fallback rules, reimplemented in C++. The changes are described in
+docs/architecture.md of the component's repository.
+
+The model is NOT part of this distribution. "Surya OCR 2.5"
+(https://huggingface.co/datalab-to/surya-ocr-2.5-gguf) is downloaded separately
+and has its own license, a modified AI Pubs OpenRAIL-M: commercial use is not
+allowed for organizations above 5M USD in revenue or funding, or that compete
+with Datalab, without a license from Datalab. Read it before using the model:
+https://huggingface.co/datalab-to/surya-ocr-2.5-gguf
+
+PDF rendering, image codecs, TLS and hashing use the operating system.

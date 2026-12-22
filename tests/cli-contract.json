@@ -2,9 +2,11 @@
   "schema": 1,
   "cases": [
     {"args": ["--version"], "exitCode": 0, "stdout": {"protocol": 1, "version": "$VERSION"}, "stderr": ""},
-    {"args": ["greet", "--name", "世界 café"], "exitCode": 0, "stdout": {"protocol": 1, "message": "Hello, 世界 café!"}, "stderr": ""},
-    {"args": ["greet", "--name", "quote\" slash\\\n"], "exitCode": 0, "stdout": {"protocol": 1, "message": "Hello, quote\" slash\\\n!"}, "stderr": ""},
-    {"args": ["greet", "--name", ""], "exitCode": 2, "stdout": "", "stderr": {"protocol": 1, "error": {"code": "invalid_arguments", "message": "expected greet --name <non-empty UTF-8 name> or --version"}}},
-    {"args": ["unknown"], "exitCode": 2, "stdout": "", "stderr": {"protocol": 1, "error": {"code": "invalid_arguments", "message": "expected greet --name <non-empty UTF-8 name> or --version"}}}
+    {"args": ["--input", "host/Resources/fixtures/page.png", "--backend", "fake", "--fixture", "host/Resources/fixtures/page.json", "--format", "text"], "exitCode": 0, "stdout": "Invoice 1042\n\nThank you for your order. 請求書です。\n\nItem\tQty\nPaper\t12\nInk\t3", "stderr": ""},
+    {"args": ["--input", "host/Resources/fixtures/page.png", "--backend", "fake", "--fixture", "host/Resources/fixtures/page.json", "--format", "markdown"], "exitCode": 0, "stdout": "# Invoice 1042\n\nThank you for your order. 請求書です。\n\n| Item | Qty |\n| --- | --- |\n| Paper | 12 |\n| Ink | 3 |\n", "stderr": ""},
+    {"args": ["--request", "-", "--backend", "fake", "--fixture", "host/Resources/fixtures/page.json"], "stdin": "{\"protocol\": 1, \"id\": \"r-1\", \"source\": {\"path\": \"host/Resources/fixtures/page.png\"}}", "exitCode": 0, "stdoutPattern": "\\{\"protocol\":1,\"id\":\"r-1\",\"ok\":true,\"value\":\\{\"schema\":\"surya\\.document\",.*\"model\":\"fake\",\"task\":\"ocr\",.*\"complete\":true,\"pages\":\\[\\{\"page\":1,\"width\":840,\"height\":600,.*請求書です。.*\\}\\n", "stderr": ""},
+    {"args": ["--request", "-", "--backend", "fake", "--fixture", "host/Resources/fixtures/page.json"], "stdin": "{\"protocol\": 1, \"id\": \"r-2\", \"source\": {\"path\": \"host/Resources/fixtures/missing.png\"}}", "exitCode": 3, "stdout": {"protocol": 1, "id": "r-2", "ok": false, "error": {"code": "source_not_found", "message": "The file does not exist", "details": {"field": "source.path", "path": "host/Resources/fixtures/missing.png"}}}, "stderr": ""},
+    {"args": ["--input", "host/Resources/fixtures/page.png", "--dpi", "9"], "exitCode": 2, "stdout": "", "stderr": {"protocol": 1, "ok": false, "error": {"code": "invalid_options", "message": "--dpi: must be a whole number from 36 to 1200", "details": {"field": "--dpi"}}}},
+    {"args": ["unknown"], "exitCode": 2, "stdout": "", "stderr": {"protocol": 1, "ok": false, "error": {"code": "invalid_options", "message": "unknown: is not an option", "details": {"field": "unknown"}}}}
   ]
 }

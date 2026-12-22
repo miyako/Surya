@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "task": "ocr",
+      "error": {
+        "code": "backend_unavailable",
+        "message": "Simulated outage"
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "default": "surya-2.5-q8",
+  "models": [
+    {
+      "id": "surya-2.5-q8",
+      "name": "Surya OCR 2.5 (Q8_0)",
+      "repository": "datalab-to/surya-ocr-2.5-gguf",
+      "revision": "bb8e8dc4ee1dd3609bf31b3f738d70589ffb7ec2",
+      "quantization": "Q8_0",
+      "architecture": "qwen35",
+      "llama_cpp_revision": "bbeb89d76c41bc250f16e4a6fefcc9b530d6e3f3",
+      "llama_cpp_tag": "b9037",
+      "capabilities": ["vision", "mrope"],
+      "ctx_size": 20480,
+      "license": {
+        "name": "AI Pubs OpenRAIL-M (modified)",
+        "url": "https://huggingface.co/datalab-to/surya-ocr-2.5-gguf",
+        "redistributed": false,
+        "summary": "Free for research, personal use and organizations under 5M USD in revenue and funding that do not compete with Datalab. Other commercial use needs a license from Datalab."
+      },
+      "files": [
+        {
+          "name": "surya-2.5-Q8_0.gguf",
+          "role": "model",
+          "size": 628680096,
+          "sha256": "5ab34c76845f66d2882ec5c89735894b700e0a7decd08898ab962b2afb9aca57"
+        },
+        {
+          "name": "surya-2.5-mmproj.gguf",
+          "role": "vision_projector",
+          "size": 207345920,
+          "sha256": "f245dbf784cf73683a273a37fefae0d0d7983b083a5d2fecf9309476f861f659"
+        }
+      ]
+    },
+    {
+      "id": "surya-2.5-bf16",
+      "name": "Surya OCR 2.5 (BF16 reference)",
+      "repository": "datalab-to/surya-ocr-2.5-gguf",
+      "revision": "bb8e8dc4ee1dd3609bf31b3f738d70589ffb7ec2",
+      "quantization": "BF16",
+      "architecture": "qwen35",
+      "llama_cpp_revision": "bbeb89d76c41bc250f16e4a6fefcc9b530d6e3f3",
+      "llama_cpp_tag": "b9037",
+      "capabilities": ["vision", "mrope"],
+      "ctx_size": 20480,
+      "license": {
+        "name": "AI Pubs OpenRAIL-M (modified)",
+        "url": "https://huggingface.co/datalab-to/surya-ocr-2.5-gguf",
+        "redistributed": false,
+        "summary": "Free for research, personal use and organizations under 5M USD in revenue and funding that do not compete with Datalab. Other commercial use needs a license from Datalab."
+      },
+      "files": [
+        {
+          "name": "surya-2.5.gguf",
+          "role": "model",
+          "size": 1180178976,
+          "sha256": "45fa3e587cf5a475f06e949fbe40e67b759dbcee1830e7effbcb172445d4b6bf"
+        },
+        {
+          "name": "surya-2.5-mmproj.gguf",
+          "role": "vision_projector",
+          "size": 207345920,
+          "sha256": "f245dbf784cf73683a273a37fefae0d0d7983b083a5d2fecf9309476f861f659"
+        }
+      ]
+    }
+  ]
+}

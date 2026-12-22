@@ -33,6 +33,9 @@ def native_target():
 
 def smoke_test(executable, version, contract, prefix=()):
     data = json.loads(Path(contract).read_text(encoding="utf-8"))
+    # Vectors name their fixtures relative to the contract file.
+    directory = Path(contract).resolve().parent
+    executable = Path(executable).resolve()
     cases = data.get("cases") if isinstance(data, dict) else None
     if not isinstance(data, dict) or data.get("schema") != 1 or not isinstance(cases, list) or not cases:
         raise ValueError("CLI contract must contain schema:1 and nonempty cases")
@@ -66,7 +69,7 @@ def smoke_test(executable, version, contract, prefix=()):
             return actual == expected(field)
         result = subprocess.run([*prefix, str(executable), *case["args"]],
                                 input=case.get("stdin", "").encode("utf-8"),
-                                capture_output=True, timeout=20)
+                                capture_output=True, timeout=20, cwd=directory)
         if (result.returncode != case["exitCode"] or not stream_matches("stdout", result.stdout)
                 or not stream_matches("stderr", result.stderr)):
             raise ValueError(f"CLI contract failed: {case['args']!r}: {result!r}")
@@ -107,7 +110,7 @@ def build(root, target, language=None, cross=False):
     original_digest = source_digest(root)
     toolchain = selected
     if target.startswith("macos-"):
-        env["MACOSX_DEPLOYMENT_TARGET"] = "11.0"
+        env["MACOSX_DEPLOYMENT_TARGET"] = "12.0"
     if selected == "go":
         require_toolchain("go")
         toolchain = subprocess.run(["go", "version"], check=True, capture_output=True, text=True).stdout.strip()
@@ -128,11 +131,14 @@ def build(root, target, language=None, cross=False):
         commands = [
             ["cmake", "-S", str(source), "-B", str(output / "cmake"),
              "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_CXX_STANDARD=17", "-DCMAKE_CXX_EXTENSIONS=OFF",
+             # Short and shared by every target and by tests/test_cli.py: one download.
+             "-DFETCHCONTENT_BASE_DIR=" + str(root / "build" / "deps"),
              *architecture_options],
-            ["cmake", "--build", str(output / "cmake"), "--config", "Release"],
+            ["cmake", "--build", str(output / "cmake"), "--config", "Release",
+             "--parallel", str(os.cpu_count() or 4)],
         ]
     for command in commands:
-        subprocess.run(command, cwd=source, env=env, check=True, timeout=600)
+        subprocess.run(command, cwd=source, env=env, check=True, timeout=2400)
     if target == native:
         if selected == "go":
             # The race detector requires cgo; the static build env above
@@ -144,7 +150,7 @@ def build(root, target, language=None, cross=False):
             subprocess.run(["cargo", "test", "--release", "--locked"], cwd=source, env=env, check=True, timeout=600)
         elif (output / "cmake/CTestTestfile.cmake").is_file():
             subprocess.run(["ctest", "--test-dir", str(output / "cmake"), "-C", "Release",
-                            "--output-on-failure", "--no-tests=error"], env=env, check=True, timeout=600)
+                            "--output-on-failure", "--no-tests=error", "--parallel", "4"], env=env, check=True, timeout=600)
         else:
             print("C++ native unit tests not registered; Python CLI contract tests still required")
     if selected == "rust":

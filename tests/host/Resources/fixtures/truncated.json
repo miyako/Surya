@@ -1,0 +1,17 @@
+{
+  "responses": [
+    {
+      "task": "ocr",
+      "text": "<|Section-Header|><|70|><|61|><|367|><|132|><h1>Invoice 1042</h1><|Text|><|70|><|196|><|644|><|250|><p>Thank you for your order. 請求書です。</p><|Table|><|70|><|329|><|775|><|631|><table><tr><th>Item<th>Qt",
+      "finish": "length"
+    },
+    {
+      "task": "layout",
+      "text": "[{\"label\": \"Section-Header\", \"bbox\": \"70 61 367 132\", \"count\": 10},{\"label\": \"Table\", \"bbox\": \"70 329 775 631\", \"count\": 40}]"
+    },
+    {
+      "task": "block",
+      "text": "<p>Recovered</p>"
+    }
+  ]
+}

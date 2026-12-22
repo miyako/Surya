@@ -1,0 +1,83 @@
+---
+// A page and what the component returned for it. The JSON files are unedited output of surya-cli.
+import katex from 'katex';
+import invoice from '../data/invoice.json';
+import article from '../data/article.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const samples = [
+  { id: 'invoice', name: 'Invoice', lang: 'ja', data: invoice, note: 'One character is wrong: 貴社 was read as 責社 in the last line of the bank details. Results of a language model need checking.' },
+  { id: 'article', name: 'Article', lang: 'en', data: article, note: 'The formula is returned as LaTeX.' },
+].map((s) => {
+  const page = s.data.pages[0];
+  return {
+    ...s,
+    page,
+    seconds: (s.data.timing_ms.total / 1000).toFixed(1),
+    blocks: page.blocks.map((b: any) => ({
+      ...b,
+      style: `left:${(b.bbox[0] / page.width) * 100}%;top:${(b.bbox[1] / page.height) * 100}%;width:${((b.bbox[2] - b.bbox[0]) / page.width) * 100}%;height:${((b.bbox[3] - b.bbox[1]) / page.height) * 100}%`,
+      rendered: b.html.replace(/<math([^>]*)>([\s\S]*?)<\/math>/g, (_: string, attrs: string, tex: string) =>
+        katex.renderToString(tex.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), { output: 'mathml', displayMode: attrs.includes('block'), throwOnError: false })),
+    })),
+    markdown: page.blocks.map((b: any) => b.markdown).filter(Boolean).join('\n\n'),
+    json: JSON.stringify(page.blocks.find((b: any) => b.label === 'Table'), null, 2),
+  };
+});
+const views = [['document', 'Document'], ['markdown', 'Markdown'], ['json', 'JSON']];
+---
+
+<div class="viewer not-content" data-viewer>
+  <div class="viewer-bar">
+    <div role="group" aria-label="Sample">
+      {samples.map((s, i) => <button type="button" data-sample={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button>)}
+    </div>
+    <div role="group" aria-label="Result format">
+      {views.map(([id, name], i) => <button type="button" data-view={id} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}
+    </div>
+  </div>
+  {samples.map((s, i) => (
+    <div class="viewer-sample" data-panel={s.id} hidden={i > 0}>
+      <div class="viewer-page" style={`aspect-ratio:${s.page.width}/${s.page.height}`}>
+        <img src={`${base}/samples/${s.id}.png`} alt={`Sample page: ${s.name}`} width={s.page.width} height={s.page.height} />
+        {s.blocks.map((b: any) => <span class="box" data-block={b.id} data-label={b.label} style={b.style}></span>)}
+      </div>
+      <div class="viewer-result">
+        <div data-result="document" lang={s.lang}>
+          {s.blocks.map((b: any) => <div class="block" data-block={b.id} set:html={b.rendered} />)}
+        </div>
+        <pre data-result="markdown" lang={s.lang} tabindex="0" hidden><code>{s.markdown}</code></pre>
+        <pre data-result="json" tabindex="0" hidden><code>{s.json}</code></pre>
+      </div>
+      <p class="viewer-note">{s.blocks.length} blocks in {s.seconds} seconds on an Apple M5 Pro. {s.note}</p>
+    </div>
+  ))}
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-viewer]')) {
+    const all = (selector: string) => [...root.querySelectorAll<HTMLElement>(selector)];
+    const press = (kind: string, value: string) =>
+      all(`button[data-${kind}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[kind] === value)));
+    root.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>('button');
+      if (!button) return;
+      if (button.dataset.sample) {
+        press('sample', button.dataset.sample);
+        all('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== button.dataset.sample));
+      }
+      if (button.dataset.view) {
+        press('view', button.dataset.view);
+        all('[data-result]').forEach((r) => (r.hidden = r.dataset.result !== button.dataset.view));
+      }
+    });
+    const mark = (event: Event, on: boolean) => {
+      const block = (event.target as HTMLElement).closest<HTMLElement>('[data-block]');
+      const panel = block?.closest('[data-panel]');
+      panel?.querySelectorAll('[data-block].on').forEach((b) => b.classList.remove('on'));
+      if (on && block) panel?.querySelectorAll(`[data-block="${block.dataset.block}"]`).forEach((b) => b.classList.add('on'));
+    };
+    root.addEventListener('pointerover', (event) => mark(event, true));
+    root.addEventListener('pointerout', (event) => mark(event, false));
+  }
+</script>
