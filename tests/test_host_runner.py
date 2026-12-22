@@ -13,7 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("host_runner", ROOT / "scripts/test_4d.py")
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
-CONTRACT = json.loads((ROOT / "tests/host/contract.json").read_text(encoding="utf-8"))
+# The runner is generic: its behaviour is pinned against the template's exact-case
+# contract, a frozen fixture. LiveContractTests covers this component's contract.
+TEMPLATE_CONTRACT = ROOT / "tests/data/template-host-contract.json"
+CONTRACT = json.loads(TEMPLATE_CONTRACT.read_text(encoding="utf-8"))
+LIVE_CONTRACT = json.loads((ROOT / "tests/host/contract.json").read_text(encoding="utf-8"))
 
 
 def valid_status(compiled=False):
@@ -235,6 +239,7 @@ class HostRunnerTests(unittest.TestCase):
         self.config = config
         (self.root / "template.json").write_text(json.dumps(config), encoding="utf-8")
         shutil.copytree(ROOT / "tests/host", self.root / "tests/host")
+        shutil.copy2(TEMPLATE_CONTRACT, self.root / "tests/host/contract.json")
         source = self.root / "component" / config["repository"]
         source.mkdir(parents=True)
         (source / "marker").write_text("source", encoding="utf-8")
@@ -382,3 +387,25 @@ class HostRunnerTests(unittest.TestCase):
             Path(request["status"]).symlink_to(self.root / "template.json")
         with patch.object(runner.subprocess, "run", side_effect=linked), self.assertRaisesRegex(ValueError, "symlinks"):
             self.run_host()
+
+
+
+class LiveContractTests(unittest.TestCase):
+    """The Surya contract covers every host test the design requires."""
+
+    def test_contract_names_every_required_check(self):
+        feature, execution = LIVE_CONTRACT["feature"], LIVE_CONTRACT["execution"]
+        paths = {entry["path"] for entry in feature["assertions"] + execution["assertions"]}
+        for required in ("/constructor", "/version", "/capabilities/value/tasks", "/verifyMissing/error/code", "/file/value/text",
+                         "/blob/value/text", "/pdf/value/page_count", "/layout/value/task", "/batch/value/failed", "/folderFiles",
+                         "/async/server/callbacks", "/async/running/code", "/timeout/error/code", "/missingFile/error/code",
+                         "/missingModel/error/code", "/server/start/value/started", "/server/stop/value/stopped", "/terminate/1/value",
+                         "/callbackCounts", "/rejectedArguments", "/rejectedNul", "/launch/error/code", "/renamedExecutable"):
+            self.assertIn(required, paths)
+
+    def test_incomplete_status_is_rejected(self):
+        status = {"success": True, "finished": True, "compiled": False,
+                  "cases": [{"ok": True, **copy.deepcopy(case)} for case in LIVE_CONTRACT["feature"]["cases"]],
+                  "fileArgument": {"ok": True, "stdout": "x", "stderr": "", "exitCode": 0}}
+        with self.assertRaisesRegex(ValueError, "missing host contract path"):
+            runner.validate_status(status, LIVE_CONTRACT, False)

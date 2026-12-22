@@ -1,0 +1,5 @@
+# Same language as LAYOUT_JSON_SCHEMA in surya v0.24.1, in the model's own spacing.
+root ::= "[" (item ("," " "? item){0,199})? "]"
+item ::= "{\"label\": \"" label "\", \"bbox\": \"" num " " num " " num " " num "\", \"count\": " [0-9]{1,5} "}"
+num ::= [0-9]{1,4}
+label ::= "Caption" | "Footnote" | "Equation-Block" | "List-Group" | "Page-Header" | "Page-Footer" | "Image" | "Section-Header" | "Table" | "Text" | "Complex-Block" | "Code-Block" | "Form" | "Table-Of-Contents" | "Figure" | "Chemical-Block" | "Diagram" | "Bibliography" | "Blank-Page"

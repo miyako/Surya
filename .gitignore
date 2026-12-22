@@ -14,3 +14,9 @@ component/*/Resources/bin/
 .DS_Store
 .tools/
 .initialize-*/
+.venv/
+site/node_modules/
+site/dist/
+site/.astro/
+tooling/compiler/Project/DerivedData/
+tooling/compiler/Project/Sources/catalog.4DCatalog

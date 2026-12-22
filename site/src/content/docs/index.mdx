@@ -1,0 +1,92 @@
+---
+title: Surya for 4D
+description: Offline OCR for 4D. Text, layout, tables and formulas from images and PDFs, on macOS and Windows.
+template: splash
+editUrl: false
+prev: false
+next: false
+tableOfContents: false
+hero:
+  title: ''
+---
+
+import { Code } from '@astrojs/starlight/components';
+import Viewer from '../../components/Viewer.astro';
+
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const call = `$surya:=cs.Surya.Surya.new()
+$result:=$surya.ocrFile($file; New object("format"; "markdown"))
+
+If ($result.ok)
+	$text:=$result.value.content
+Else
+	ALERT($result.error.message)
+End if`;
+export const job = `// On Startup: keep the model in memory
+$surya.startServer()
+
+// Anywhere: the callback runs exactly once
+$job:=$surya.convertAsync($file; Null; Formula(OnOcrDone($1)))
+
+// On Exit
+$surya.terminate()`;
+
+<div class="home not-content">
+
+<section>
+<h1>Read any document in 4D, offline</h1>
+<p class="lead">Surya turns scans, photos and PDFs into text, tables and formulas you can store and search. It runs on your own computer: no Python, no cloud service.</p>
+<div class="actions"><a class="primary" href={`${base}/get-started/`}>Get started</a><a href="https://github.com/miyako/Surya">View on GitHub</a></div>
+</section>
+
+<section aria-labelledby="output">
+<h2 id="output">What you get back</h2>
+<p>These two pages were read by the component's own CLI, and nothing was corrected. Point at a block to see where it came from.</p>
+<Viewer />
+</section>
+
+<section aria-labelledby="features">
+<h2 id="features">Made for documents, not just characters</h2>
+<div class="features">
+<div><h3>Tables with merged cells</h3><p>Rows, columns and spans come back as HTML, or as Markdown when the table is regular.</p></div>
+<div><h3>Positions and reading order</h3><p>Every block has a label, a rectangle in pixels and its place in the text.</p></div>
+<div><h3>PDF, images, blobs</h3><p>PDF, PNG, JPEG, TIFF, BMP and WebP, from a file, a record or a stream. Encrypted PDFs too.</p></div>
+<div><h3>Four formats</h3><p>JSON for your code, plain text for search, Markdown and HTML for people.</p></div>
+<div><h3>Batches and folders</h3><p>One damaged file does not stop the rest. Each document has its own result.</p></div>
+<div><h3>Honest results</h3><p>A page that failed or was cut off is marked, and so is every correction made on the way.</p></div>
+</div>
+</section>
+
+<section class="split" aria-labelledby="simple">
+<div class="text">
+<h2 id="simple">One call for one document</h2>
+<p>Every method returns the same kind of object: a value, or an error with a code you can test. A bad document never raises a 4D error.</p>
+</div>
+<Code code={call} lang="4d" />
+</section>
+
+<section class="split" aria-labelledby="background">
+<div class="text">
+<h2 id="background">Or keep it running</h2>
+<p>A local server keeps the model loaded, so a short page takes about half a second on an Apple M5 Pro. It accepts connections from this computer only, and stops when 4D stops.</p>
+<p>Jobs run in the background, can be cancelled, and call you back.</p>
+</div>
+<Code code={job} lang="4d" />
+</section>
+
+<section aria-labelledby="platforms">
+<h2 id="platforms">macOS and Windows</h2>
+<div class="features">
+<div><h3>macOS 12 or later</h3><p>Apple silicon and Intel in one executable, with GPU inference through Metal.</p></div>
+<div><h3>Windows 10 or later, x64</h3><p>Inference on the CPU, which is much slower: allow a minute or so for a page, or use another computer as the inference server.</p></div>
+<div><h3>4D 20.7 LTS or later</h3><p>Installed by the Dependency manager. Releases must be signed on both platforms, or they are not published.</p></div>
+</div>
+</section>
+
+<section class="notice" aria-labelledby="license">
+<h2 id="license">Check the model's license first</h2>
+<p>The component is open source under the MIT license. The Surya 2.5 model is a separate download with its own terms: organizations with more than 5 million USD in yearly revenue or in funding, and competitors of Datalab, need an agreement with Datalab. Research and personal use are free.</p>
+<div class="actions"><a href={`${base}/docs/models/#license`}>Read the summary</a></div>
+</section>
+
+</div>

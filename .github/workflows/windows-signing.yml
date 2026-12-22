@@ -6,16 +6,10 @@ name: Windows signing canary
 # revision below and present on the default branch before
 # miyako/4d-windows-signing will enroll the repository.
 #
-# A derived repository must replace, in this file, the four identity guards in
-# every job (repository, repository_id, repository_owner_id, ref), the
-# concurrency group and the CLI executable name (template.json "cli"; the
-# evidence check below reads the repository identity from the workflow
-# environment, so no further literals need editing). It must also add its own
-# entry to the central allowlist in miyako/4d-windows-signing
-# (policy/signing-policy.json) naming this canary and the release caller;
-# without that entry the central preflight stops with "Repository is not
-# explicitly allowlisted". Until the guards are replaced the canary is inert in
-# a destination rather than silently signing something.
+# The four identity guards in every job keep it inert in forks. The central
+# allowlist in miyako/4d-windows-signing (policy/signing-policy.json) must name
+# this canary and the release caller; without that entry the central preflight
+# stops with "Repository is not explicitly allowlisted".
 
 on:
   workflow_dispatch:
@@ -23,15 +17,15 @@ on:
 permissions: {}
 
 concurrency:
-  group: 4d-component-template-windows-signing-${{ github.ref }}
+  group: surya-windows-signing-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     name: Build unsigned Windows CLI
     if: >-
-      github.repository == 'miyako/4d-component-template' &&
-      github.repository_id == '1441375997' &&
+      github.repository == 'miyako/Surya' &&
+      github.repository_id == '1506744589' &&
       github.repository_owner_id == '1725068' &&
       github.ref == 'refs/heads/main'
     runs-on: windows-2022
@@ -61,7 +55,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: windows-unsigned-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/windows-x64/component-cli.exe
+          path: build/windows-x64/surya-cli.exe
           if-no-files-found: error
           retention-days: 1
           compression-level: 0
@@ -70,8 +64,8 @@ jobs:
     name: Sign through the central service
     needs: build
     if: >-
-      github.repository == 'miyako/4d-component-template' &&
-      github.repository_id == '1441375997' &&
+      github.repository == 'miyako/Surya' &&
+      github.repository_id == '1506744589' &&
       github.repository_owner_id == '1725068' &&
       github.ref == 'refs/heads/main'
     permissions:
@@ -87,8 +81,8 @@ jobs:
     name: Verify signed artifact and evidence
     needs: [build, sign]
     if: >-
-      github.repository == 'miyako/4d-component-template' &&
-      github.repository_id == '1441375997' &&
+      github.repository == 'miyako/Surya' &&
+      github.repository_id == '1506744589' &&
       github.repository_owner_id == '1725068' &&
       github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -179,8 +173,8 @@ jobs:
           root = Path("signed-artifact")
           expected_paths = {
               "evidence.json",
-              "original/component-cli.exe",
-              "signed/component-cli.exe",
+              "original/surya-cli.exe",
+              "signed/surya-cli.exe",
           }
           actual_paths = {
               path.relative_to(root).as_posix()
@@ -225,11 +219,11 @@ jobs:
           if not isinstance(files, list) or len(files) != 1:
               raise SystemExit("Evidence does not contain exactly the approved PE file")
           item = files[0]
-          if item.get("path") != "component-cli.exe":
+          if item.get("path") != "surya-cli.exe":
               raise SystemExit("Evidence names an unexpected executable")
 
-          original = (root / "original/component-cli.exe").read_bytes()
-          signed = (root / "signed/component-cli.exe").read_bytes()
+          original = (root / "original/surya-cli.exe").read_bytes()
+          signed = (root / "signed/surya-cli.exe").read_bytes()
           original_hash = hashlib.sha256(original).hexdigest()
           signed_hash = hashlib.sha256(signed).hexdigest()
           signature = item.get("signature") or {}

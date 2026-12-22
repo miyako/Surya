@@ -1,0 +1,80 @@
+---
+title: Get started
+description: Install the component and the model, and read your first document.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+<Steps>
+
+1. **Add the component.** In your 4D project, open **Design > Project Dependencies**, choose **Add > GitHub** and enter `miyako/Surya`.
+
+   Or download the ZIP from the [releases page](https://github.com/miyako/Surya/releases) and copy `Surya.4dbase` into the project's `Components` folder.
+
+2. **Read the model's license.** It is [not the component's license](/Surya/docs/models/#license), and not every company may use it.
+
+3. **Install the model.** It is a download of 0.84 GB, once per computer and user.
+
+   ```4d
+   $result:=cs.Surya.Surya.new().fetchModel(New object("acceptLicense"; True))
+   ```
+
+   For a computer without Internet access, [copy the model's folder](/Surya/docs/models/#computers-without-internet-access).
+
+4. **Read a document.**
+
+   ```4d
+   var $surya : cs.Surya.Surya
+   var $result : Object
+   $surya:=cs.Surya.Surya.new()
+   $result:=$surya.ocrFile(File("/PACKAGE/invoice.pdf"); New object("format"; "text"))
+   If ($result.ok)
+   	ALERT($result.value.content)
+   Else
+   	ALERT($result.error.message)
+   End if
+   ```
+
+</Steps>
+
+The first call on a Mac prepares the GPU and takes some seconds longer.
+
+## Keep the model loaded
+
+Without a server, every call loads the model again. In **On Startup**:
+
+```4d
+cs.Surya.Surya.new().startServer()
+```
+
+and in **On Exit**:
+
+```4d
+cs.Surya.Surya.new().terminate()
+```
+
+Your other code does not change: calls use the server when it runs.
+
+## Get the tables
+
+```4d
+$result:=$surya.ocrFile($file)
+If ($result.ok)
+	For each ($page; $result.value.pages)
+		For each ($table; $page.blocks.query("label = :1"; "Table"))
+			$html:=$table.html
+		End for each
+	End for each
+End if
+```
+
+## Check the result
+
+A language model reads the page. It can confuse similar characters, and it can miss
+something. For amounts, names and identifiers, keep the page image next to the result, and
+look at `complete`, `confidence` and `warnings`.
+
+## Next
+
+- [API reference](/Surya/docs/api/): all methods and options, batches and asynchronous jobs
+- [Protocol and CLI](/Surya/docs/protocol/): the same functions from a terminal or another language
