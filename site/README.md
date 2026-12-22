@@ -15,5 +15,19 @@ copied from `docs/` and the class documentation by `scripts/sync-content.mjs`: e
 The samples on the first page are original documents made by `scripts/make-samples.py`.
 `src/data/*.json` is the unedited output of `surya-cli --input public/samples/NAME.png`.
 
-The repository's workflow contract allows four workflows only, and none of them
-publishes the site.
+## Publishing
+
+GitHub Pages serves the root of the `gh-pages` branch, which holds only the built
+files. The repository's workflow contract allows four workflows, and none of them
+publishes the site, so it is done by hand from the repository's root:
+
+```sh
+npm --prefix site run build
+touch site/dist/.nojekyll
+git worktree add ../surya-pages gh-pages
+rsync -a --delete --exclude .git site/dist/ ../surya-pages/
+git -C ../surya-pages add -A
+git -C ../surya-pages commit -m "Publish site"
+git -C ../surya-pages push origin gh-pages
+git worktree remove ../surya-pages
+```
