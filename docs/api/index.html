@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>API reference | Surya for 4D</title><link rel="canonical" href="https://miyako.github.io/Surya/docs/api/"/><link rel="sitemap" href="/Surya/sitemap-index.xml"/><link rel="shortcut icon" href="/Surya/favicon.png" type="image/png"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="API reference"/><meta property="og:type" content="article"/><meta property="og:url" content="https://miyako.github.io/Surya/docs/api/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Every method, option and result of the Surya class."/><meta property="og:site_name" content="Surya for 4D"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Every method, option and result of the Surya class."/><meta property="og:image" content="https://miyako.github.io/Surya/og.png"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/Surya/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/Surya/_astro/common.D9avL9el.css"><script type="module" src="/Surya/_astro/page.DAczVPFL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/Surya/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt src="/Surya/_astro/logo.Ce8Gel2j.png" width="512" height="512" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Surya for 4D</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/Surya/_astro/Search.astro_astro_type_script_index_0_lang.DEWIbmEd.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="https://github.com/miyako/Surya" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1yqoj44" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/Surya/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/Surya/get-started/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Get started</span></a></li><li data-astro-cid-rmhv4bp6><a href="/Surya/docs/api/" aria-current="page" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>API reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/Surya/docs/models/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Models and license</span></a></li><li data-astro-cid-rmhv4bp6><a href="/Surya/docs/protocol/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Protocol and CLI</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Development</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/Surya/docs/architecture/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Architecture</span></a></li><li data-astro-cid-rmhv4bp6><a href="/Surya/docs/build/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Building and releasing</span></a></li><li data-astro-cid-rmhv4bp6><a href="/Surya/docs/testing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tests</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="https://github.com/miyako/Surya" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#results" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Results</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#constructor" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Constructor</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#recognition" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Recognition</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#batches" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Batches</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#asynchronous-jobs" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Asynchronous jobs</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#local-server" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Local server</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#information-and-models" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Information and models</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#fetchmodeloptions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>fetchModel({options})</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#external-inference-service" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>External inference service</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/Surya/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#results" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Results</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#constructor" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Constructor</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#recognition" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Recognition</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#batches" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Batches</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#asynchronous-jobs" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Asynchronous jobs</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#local-server" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Local server</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#information-and-models" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Information and models</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#fetchmodeloptions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>fetchModel({options})</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#external-inference-service" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>External inference service</span></a></li></ul></nav></starlight-toc><script type="module" src="/Surya/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>API reference</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>Document OCR, layout analysis and table recognition with the Surya 2.5 model.
+Everything runs on this computer unless you choose the <code dir="auto">http</code> backend.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/Surya/_astro/ec.sb6yg.css"><script type="module" src="/Surya/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="4d" class="wrap" style="--ecMaxLine:53ch"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">var</span><span style="--0:#F0F6FC;--1:#1F2328"> $surya : </span><span style="--0:#FFA657;--1:#953800">cs.Surya.Surya</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">var</span><span style="--0:#F0F6FC;--1:#1F2328"> $result : </span><span style="--0:#79C0FF;--1:#0550AE">Object</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$surya</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#FFA657;--1:#953800">cs.Surya.Surya.new</span><span style="--0:#F0F6FC;--1:#1F2328">()</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$result</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#F0F6FC;--1:#1F2328">$surya</span><span style="--0:#D2A8FF;--1:#6639BA">.ocrFile</span><span style="--0:#F0F6FC;--1:#1F2328">(File(</span><span style="--0:#A5D6FF;--1:#0A3069">"/PACKAGE/invoice.pdf"</span><span style="--0:#F0F6FC;--1:#1F2328">))</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">If</span><span style="--0:#F0F6FC;--1:#1F2328"> ($result.ok)</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#F0F6FC;--1:#1F2328">  </span></span><span style="--0:#F0F6FC;--1:#1F2328">ALERT($result.value.</span><span style="--0:#79C0FF;--1:#0550AE">text</span><span style="--0:#F0F6FC;--1:#1F2328">)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">Else</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#F0F6FC;--1:#1F2328">  </span></span><span style="--0:#F0F6FC;--1:#1F2328">ALERT($result.error.message)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">End if</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="var $surya : cs.Surya.Suryavar $result : Object$surya:=cs.Surya.Surya.new()$result:=$surya.ocrFile(File(&quot;/PACKAGE/invoice.pdf&quot;))If ($result.ok)  ALERT($result.value.text)Else  ALERT($result.error.message)End if"><div></div></button></div></figure></div>
+<p>Host code uses <code dir="auto">cs.Surya.Surya</code> (namespace, then class). The model is a separate
+download: see <a href="#fetchmodeloptions">fetchModel()</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="results">Results</h2><a class="sl-anchor-link" href="#results"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Results”</span></a></div>
+<p>Every method returns an Object and never raises a 4D error for a bad document.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Success</td>
+<td><code dir="auto">{ok: True; value: Object; jobId: Null}</code></td>
+</tr>
+<tr>
+<td>Failure</td>
+<td><code dir="auto">{ok: False; error: {code; message; details}; jobId: Null}</code></td>
+</tr>
+<tr>
+<td>Accepted job</td>
+<td><code dir="auto">{ok: True; jobId: Text; status: "queued"}</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><code dir="auto">error.code</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">invalid_request</code>, <code dir="auto">invalid_options</code></td>
+<td>A parameter is wrong; <code dir="auto">details.field</code> names it</td>
+</tr>
+<tr>
+<td><code dir="auto">source_not_found</code>, <code dir="auto">source_unreadable</code>, <code dir="auto">source_too_large</code>, <code dir="auto">unsupported_input</code></td>
+<td>The document cannot be used</td>
+</tr>
+<tr>
+<td><code dir="auto">model_missing</code>, <code dir="auto">model_mismatch</code></td>
+<td>The model is not installed, or a file is damaged</td>
+</tr>
+<tr>
+<td><code dir="auto">backend_unavailable</code></td>
+<td>The CLI, the local server or the external service cannot be used</td>
+</tr>
+<tr>
+<td><code dir="auto">inference_failed</code></td>
+<td>The model gave no usable answer</td>
+</tr>
+<tr>
+<td><code dir="auto">timeout</code>, <code dir="auto">cancelled</code>, <code dir="auto">busy</code></td>
+<td>Stopped by a deadline, by you, or refused because the queue is full</td>
+</tr>
+<tr>
+<td><code dir="auto">internal</code></td>
+<td>Anything else</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="constructor">Constructor</h2><a class="sl-anchor-link" href="#constructor"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Constructor”</span></a></div>
+<p><code dir="auto">cs.Surya.Surya.new({options : Object})</code></p>
+<p>Nothing is started or loaded, unless <code dir="auto">autoStart</code> is True. A wrong option is
+reported by every later call as <code dir="auto">invalid_options</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">backend</code></td>
+<td><code dir="auto">"local"</code></td>
+<td><code dir="auto">"local"</code> runs the model here; <code dir="auto">"http"</code> uses an OpenAI-compatible service</td>
+</tr>
+<tr>
+<td><code dir="auto">model</code></td>
+<td><code dir="auto">"surya-2.5-q8"</code></td>
+<td>Model name; <code dir="auto">"surya-2.5-bf16"</code> is the larger, unquantized one</td>
+</tr>
+<tr>
+<td><code dir="auto">modelPath</code>, <code dir="auto">mmprojPath</code></td>
+<td><code dir="auto">""</code></td>
+<td>Use these GGUF files (CLI paths) instead of an installed model</td>
+</tr>
+<tr>
+<td><code dir="auto">modelsPath</code></td>
+<td><code dir="auto">""</code></td>
+<td>Models folder. Default: the user’s application data folder</td>
+</tr>
+<tr>
+<td><code dir="auto">gpuLayers</code></td>
+<td><code dir="auto">-1</code></td>
+<td><code dir="auto">-1</code> uses the GPU when there is one, <code dir="auto">0</code> only the CPU</td>
+</tr>
+<tr>
+<td><code dir="auto">threads</code></td>
+<td><code dir="auto">0</code></td>
+<td>CPU threads, <code dir="auto">0</code> chooses</td>
+</tr>
+<tr>
+<td><code dir="auto">ctxSize</code></td>
+<td><code dir="auto">0</code></td>
+<td>Context size, <code dir="auto">0</code> takes the model’s value</td>
+</tr>
+<tr>
+<td><code dir="auto">backendURL</code>, <code dir="auto">backendModel</code></td>
+<td><code dir="auto">""</code></td>
+<td>Address and model name of the <code dir="auto">http</code> service</td>
+</tr>
+<tr>
+<td><code dir="auto">apiKey</code></td>
+<td><code dir="auto">""</code></td>
+<td>Its key. Sent to the CLI through standard input, never on the command line</td>
+</tr>
+<tr>
+<td><code dir="auto">apiKeyEnv</code></td>
+<td><code dir="auto">""</code></td>
+<td>Or: the environment variable that holds the key</td>
+</tr>
+<tr>
+<td><code dir="auto">timeoutMs</code></td>
+<td><code dir="auto">600000</code></td>
+<td>Deadline for one document</td>
+</tr>
+<tr>
+<td><code dir="auto">startupTimeoutMs</code></td>
+<td><code dir="auto">120000</code></td>
+<td>Deadline for loading the model</td>
+</tr>
+<tr>
+<td><code dir="auto">dpi</code></td>
+<td><code dir="auto">192</code></td>
+<td>Resolution at which PDF pages are rendered</td>
+</tr>
+<tr>
+<td><code dir="auto">autoStart</code></td>
+<td><code dir="auto">False</code></td>
+<td>Call <code dir="auto">startServer()</code> at once; see <code dir="auto">This.serverStatus</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="recognition">Recognition</h2><a class="sl-anchor-link" href="#recognition"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Recognition”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">ocrFile(file; {options})</code></td>
+<td>Text, structure and tables of a document</td>
+</tr>
+<tr>
+<td><code dir="auto">ocrBlob(blob; filename; {options})</code></td>
+<td>The same for a Blob or a <code dir="auto">4D.Blob</code></td>
+</tr>
+<tr>
+<td><code dir="auto">ocrStream(fileHandle; filename; {options})</code></td>
+<td>The same, read from an open <code dir="auto">4D.FileHandle</code></td>
+</tr>
+<tr>
+<td><code dir="auto">layoutFile(file; {options})</code></td>
+<td>Positions and labels of the blocks, without text</td>
+</tr>
+<tr>
+<td><code dir="auto">blockFile(file; {options})</code></td>
+<td>One text block; use <code dir="auto">region</code> to select it</td>
+</tr>
+<tr>
+<td><code dir="auto">convertFile(file; {options})</code></td>
+<td>General form; <code dir="auto">options.task</code> is <code dir="auto">"ocr"</code>, <code dir="auto">"layout"</code> or <code dir="auto">"block"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Input: PDF, PNG, JPEG, TIFF, BMP and WebP (recognized by content, not by name).</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">format</code></td>
+<td><code dir="auto">"json"</code></td>
+<td><code dir="auto">"json"</code>, <code dir="auto">"text"</code>, <code dir="auto">"markdown"</code> or <code dir="auto">"html"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">pages</code></td>
+<td>all</td>
+<td>For example <code dir="auto">"1,3-5"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">password</code></td>
+<td></td>
+<td>PDF password</td>
+</tr>
+<tr>
+<td><code dir="auto">dpi</code>, <code dir="auto">timeoutMs</code></td>
+<td>constructor</td>
+<td>Override for this call</td>
+</tr>
+<tr>
+<td><code dir="auto">blockMode</code></td>
+<td><code dir="auto">False</code></td>
+<td>Find the layout first, then read every block separately. Slower, for dense pages</td>
+</tr>
+<tr>
+<td><code dir="auto">region</code></td>
+<td></td>
+<td><code dir="auto">[x0, y0, x1, y1]</code> in page pixels, for the <code dir="auto">block</code> task</td>
+</tr>
+<tr>
+<td><code dir="auto">maxTokens</code>, <code dir="auto">retries</code></td>
+<td><code dir="auto">0</code>, <code dir="auto">3</code></td>
+<td>Generation limit (0: task default) and repeated attempts</td>
+</tr>
+<tr>
+<td><code dir="auto">outputFile</code></td>
+<td></td>
+<td>A <code dir="auto">4D.File</code> to write; the result then carries <code dir="auto">path</code> instead of the text</td>
+</tr>
+<tr>
+<td><code dir="auto">overwrite</code></td>
+<td><code dir="auto">False</code></td>
+<td>Allow an existing <code dir="auto">outputFile</code> to be replaced</td>
+</tr>
+</tbody>
+</table>
+<p>With <code dir="auto">"json"</code>, <code dir="auto">value</code> is the document:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:91ch"><code><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">{</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"schema"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"surya.document"</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"schema_version"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"1.0"</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"page_count"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">1</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"complete"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">true</span><span style="--0:#F0F6FC;--1:#1F2328">,</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"text"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"Invoice 1042</span><span style="--0:#FF7B72;--1:#CA212D">\n</span><span style="--0:#A5D6FF;--1:#0A3069">…"</span><span style="--0:#F0F6FC;--1:#1F2328">,</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"pages"</span><span style="--0:#F0F6FC;--1:#1F2328">: [{</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"page"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">1</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"width"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">840</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"height"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">600</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"rotation"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">0</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"blank"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">false</span><span style="--0:#F0F6FC;--1:#1F2328">,</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"status"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"complete"</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"confidence"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">0.97</span><span style="--0:#F0F6FC;--1:#1F2328">,</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"blocks"</span><span style="--0:#F0F6FC;--1:#1F2328">: [{</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"id"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">0</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"reading_order"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">0</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"label"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"SectionHeader"</span><span style="--0:#F0F6FC;--1:#1F2328">,</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"bbox"</span><span style="--0:#F0F6FC;--1:#1F2328">: [</span><span style="--0:#79C0FF;--1:#0550AE">58.8</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#79C0FF;--1:#0550AE">36.6</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#79C0FF;--1:#0550AE">308.3</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#79C0FF;--1:#0550AE">79.2</span><span style="--0:#F0F6FC;--1:#1F2328">],</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"polygon"</span><span style="--0:#F0F6FC;--1:#1F2328">: [[</span><span style="--0:#79C0FF;--1:#0550AE">58.8</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#79C0FF;--1:#0550AE">36.6</span><span style="--0:#F0F6FC;--1:#1F2328">], [</span><span style="--0:#79C0FF;--1:#0550AE">308.3</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#79C0FF;--1:#0550AE">36.6</span><span style="--0:#F0F6FC;--1:#1F2328">], [</span><span style="--0:#79C0FF;--1:#0550AE">308.3</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#79C0FF;--1:#0550AE">79.2</span><span style="--0:#F0F6FC;--1:#1F2328">], [</span><span style="--0:#79C0FF;--1:#0550AE">58.8</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#79C0FF;--1:#0550AE">79.2</span><span style="--0:#F0F6FC;--1:#1F2328">]],</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"html"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"&lt;h1&gt;Invoice 1042&lt;/h1&gt;"</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"markdown"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"# Invoice 1042"</span><span style="--0:#F0F6FC;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"text"</span><span style="--0:#F0F6FC;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"Invoice 1042"</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#F0F6FC;--1:#1F2328">    </span></span><span style="--0:#F0F6FC;--1:#1F2328">}]</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#F0F6FC;--1:#1F2328">  </span></span><span style="--0:#F0F6FC;--1:#1F2328">}],</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"warnings"</span><span style="--0:#F0F6FC;--1:#1F2328">: []</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &quot;schema&quot;: &quot;surya.document&quot;, &quot;schema_version&quot;: &quot;1.0&quot;, &quot;page_count&quot;: 1, &quot;complete&quot;: true,  &quot;text&quot;: &quot;Invoice 1042\n…&quot;,  &quot;pages&quot;: [{    &quot;page&quot;: 1, &quot;width&quot;: 840, &quot;height&quot;: 600, &quot;rotation&quot;: 0, &quot;blank&quot;: false,    &quot;status&quot;: &quot;complete&quot;, &quot;confidence&quot;: 0.97,    &quot;blocks&quot;: [{      &quot;id&quot;: 0, &quot;reading_order&quot;: 0, &quot;label&quot;: &quot;SectionHeader&quot;,      &quot;bbox&quot;: [58.8, 36.6, 308.3, 79.2],      &quot;polygon&quot;: [[58.8, 36.6], [308.3, 36.6], [308.3, 79.2], [58.8, 79.2]],      &quot;html&quot;: &quot;<h1>Invoice 1042</h1>&quot;, &quot;markdown&quot;: &quot;# Invoice 1042&quot;, &quot;text&quot;: &quot;Invoice 1042&quot;    }]  }],  &quot;warnings&quot;: []}"><div></div></button></div></figure></div>
+<p>Coordinates are pixels of the page image after rotation, with the origin at the
+top left. <code dir="auto">complete</code> is False when a page failed or was cut off: check it, and
+<code dir="auto">warnings</code>, before you rely on a result. With another format, <code dir="auto">value.content</code>
+holds the text.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="4d" class="wrap" style="--ecMaxLine:82ch"><code><div class="ec-line"><div class="code"><span style="--0:#9198A1;--1:#59636E">// Tables: HTML keeps merged cells, Markdown is used where the table is regular</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$result</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#F0F6FC;--1:#1F2328">$surya</span><span style="--0:#D2A8FF;--1:#6639BA">.ocrFile</span><span style="--0:#F0F6FC;--1:#1F2328">($file)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">For each</span><span style="--0:#F0F6FC;--1:#1F2328"> ($page; $result.value.pages)</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#F0F6FC;--1:#1F2328">  </span></span><span style="--0:#F0F6FC;--1:#1F2328">$tables</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#F0F6FC;--1:#1F2328">$page.blocks</span><span style="--0:#D2A8FF;--1:#6639BA">.query</span><span style="--0:#F0F6FC;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"label = :1"</span><span style="--0:#F0F6FC;--1:#1F2328">; </span><span style="--0:#A5D6FF;--1:#0A3069">"Table"</span><span style="--0:#F0F6FC;--1:#1F2328">)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">End for each</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#9198A1;--1:#59636E">// A scanned document stored in a record</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$result</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#F0F6FC;--1:#1F2328">$surya</span><span style="--0:#D2A8FF;--1:#6639BA">.ocrBlob</span><span style="--0:#F0F6FC;--1:#1F2328">([Scan]Image; </span><span style="--0:#A5D6FF;--1:#0A3069">"scan.tif"</span><span style="--0:#F0F6FC;--1:#1F2328">; New </span><span style="--0:#79C0FF;--1:#0550AE">object</span><span style="--0:#F0F6FC;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"format"</span><span style="--0:#F0F6FC;--1:#1F2328">; </span><span style="--0:#A5D6FF;--1:#0A3069">"markdown"</span><span style="--0:#F0F6FC;--1:#1F2328">))</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#9198A1;--1:#59636E">// Where are the pictures?</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$result</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#F0F6FC;--1:#1F2328">$surya</span><span style="--0:#D2A8FF;--1:#6639BA">.layoutFile</span><span style="--0:#F0F6FC;--1:#1F2328">($file)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$pictures</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#F0F6FC;--1:#1F2328">$result.value.pages[</span><span style="--0:#79C0FF;--1:#0550AE">0</span><span style="--0:#F0F6FC;--1:#1F2328">].blocks</span><span style="--0:#D2A8FF;--1:#6639BA">.query</span><span style="--0:#F0F6FC;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"label = :1"</span><span style="--0:#F0F6FC;--1:#1F2328">; </span><span style="--0:#A5D6FF;--1:#0A3069">"Picture"</span><span style="--0:#F0F6FC;--1:#1F2328">)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="// Tables: HTML keeps merged cells, Markdown is used where the table is regular$result:=$surya.ocrFile($file)For each ($page; $result.value.pages)  $tables:=$page.blocks.query(&quot;label = :1&quot;; &quot;Table&quot;)End for each// A scanned document stored in a record$result:=$surya.ocrBlob([Scan]Image; &quot;scan.tif&quot;; New object(&quot;format&quot;; &quot;markdown&quot;))// Where are the pictures?$result:=$surya.layoutFile($file)$pictures:=$result.value.pages[0].blocks.query(&quot;label = :1&quot;; &quot;Picture&quot;)"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="batches">Batches</h2><a class="sl-anchor-link" href="#batches"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Batches”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">ocrBatch(files; {options})</code></td>
+<td>OCR of a Collection of File</td>
+</tr>
+<tr>
+<td><code dir="auto">convertBatch(files; {options})</code></td>
+<td>The same with <code dir="auto">options.task</code></td>
+</tr>
+<tr>
+<td><code dir="auto">convertFolder(folder; {options})</code></td>
+<td>Every supported document of a folder; <code dir="auto">recursive: True</code> includes subfolders</td>
+</tr>
+</tbody>
+</table>
+<p>Documents are processed one after the other, in order. One that fails does not
+stop the others: <code dir="auto">value</code> is <code dir="auto">{documents; succeeded; failed}</code>, and each entry of
+<code dir="auto">documents</code> has <code dir="auto">path</code>, <code dir="auto">ok</code> and <code dir="auto">value</code> or <code dir="auto">error</code>. With <code dir="auto">outputFolder</code>, one file
+per document is written, named after the document (<code dir="auto">invoice.pdf.md</code>).</p>
+<p>The model is loaded once for the whole batch.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="4d" class="wrap" style="--ecMaxLine:68ch"><code><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$result</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#F0F6FC;--1:#1F2328">$surya</span><span style="--0:#D2A8FF;--1:#6639BA">.convertFolder</span><span style="--0:#F0F6FC;--1:#1F2328">(Folder(</span><span style="--0:#A5D6FF;--1:#0A3069">"/PACKAGE/scans"</span><span style="--0:#F0F6FC;--1:#1F2328">); New </span><span style="--0:#79C0FF;--1:#0550AE">object</span><span style="--0:#F0F6FC;--1:#1F2328">(\</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#A5D6FF;--1:#0A3069">"format"</span><span style="--0:#F0F6FC;--1:#1F2328">; </span><span style="--0:#A5D6FF;--1:#0A3069">"markdown"</span><span style="--0:#F0F6FC;--1:#1F2328">; \</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#A5D6FF;--1:#0A3069">"outputFolder"</span><span style="--0:#F0F6FC;--1:#1F2328">; Folder(</span><span style="--0:#A5D6FF;--1:#0A3069">"/PACKAGE/text"</span><span style="--0:#F0F6FC;--1:#1F2328">)))</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$result:=$surya.convertFolder(Folder(&quot;/PACKAGE/scans&quot;); New object(\  &quot;format&quot;; &quot;markdown&quot;; \  &quot;outputFolder&quot;; Folder(&quot;/PACKAGE/text&quot;)))"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="asynchronous-jobs">Asynchronous jobs</h2><a class="sl-anchor-link" href="#asynchronous-jobs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Asynchronous jobs”</span></a></div>
+<p><code dir="auto">convertAsync(source; options; callback)</code> returns at once. <code dir="auto">source</code> is a File, a
+Blob or a FileHandle. The callback Formula receives, as <code dir="auto">$1</code>, the same Object a
+synchronous call returns, with <code dir="auto">jobId</code> filled in. It is called <strong>exactly once</strong> per accepted
+job, also after a failure or a cancellation, and runs in the job’s own worker:
+use <code dir="auto">CALL FORM</code> to update a form.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="4d" class="wrap" style="--ecMaxLine:86ch"><code><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$job</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#F0F6FC;--1:#1F2328">$surya</span><span style="--0:#D2A8FF;--1:#6639BA">.convertAsync</span><span style="--0:#F0F6FC;--1:#1F2328">($file; New </span><span style="--0:#79C0FF;--1:#0550AE">object</span><span style="--0:#F0F6FC;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"format"</span><span style="--0:#F0F6FC;--1:#1F2328">; </span><span style="--0:#A5D6FF;--1:#0A3069">"text"</span><span style="--0:#F0F6FC;--1:#1F2328">); Formula(OnOcrDone($</span><span style="--0:#79C0FF;--1:#0550AE">1</span><span style="--0:#F0F6FC;--1:#1F2328">)))</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">…</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$surya</span><span style="--0:#D2A8FF;--1:#6639BA">.cancel</span><span style="--0:#F0F6FC;--1:#1F2328">($job.jobId)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$job:=$surya.convertAsync($file; New object(&quot;format&quot;; &quot;text&quot;); Formula(OnOcrDone($1)))…$surya.cancel($job.jobId)"><div></div></button></div></figure></div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">getJob(jobId)</code></td>
+<td><code dir="auto">value.status</code>: <code dir="auto">queued</code>, <code dir="auto">running</code>, <code dir="auto">succeeded</code>, <code dir="auto">failed</code> or <code dir="auto">cancelled</code>; <code dir="auto">value.result</code> once finished</td>
+</tr>
+<tr>
+<td><code dir="auto">cancel(jobId)</code></td>
+<td><code dir="auto">value.cancelled</code>: True if the job was still waiting or running</td>
+</tr>
+</tbody>
+</table>
+<p>Jobs run one at a time, in order; up to 16 can wait. The last 64 results are kept.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="local-server">Local server</h2><a class="sl-anchor-link" href="#local-server"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Local server”</span></a></div>
+<p>Loading the model takes a few seconds. <code dir="auto">startServer()</code> keeps it in memory, and every
+later call of any <code dir="auto">Surya</code> object with the same backend options uses it.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">startServer({options})</code></td>
+<td>Start and wait until ready; option <code dir="auto">startupTimeoutMs</code></td>
+</tr>
+<tr>
+<td><code dir="auto">stopServer()</code></td>
+<td>Finish the current document (30 seconds at most), then stop</td>
+</tr>
+<tr>
+<td><code dir="auto">terminate({timeoutMs})</code></td>
+<td>Cancel every job, stop the server. May be called again, from any instance</td>
+</tr>
+</tbody>
+</table>
+<p>The server listens on <code dir="auto">127.0.0.1</code> only, on a free port, with a random token. It
+ends by itself if 4D ends. There is one server per application; another configuration
+gets <code dir="auto">busy</code> until <code dir="auto">stopServer()</code>. An external service (<code dir="auto">http</code>) is never stopped.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="4d" class="wrap" style="--ecMaxLine:34ch"><code><div class="ec-line"><div class="code"><span style="--0:#9198A1;--1:#59636E">// On Startup</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FFA657;--1:#953800">cs.Surya.Surya.new</span><span style="--0:#F0F6FC;--1:#1F2328">()</span><span style="--0:#D2A8FF;--1:#6639BA">.startServer</span><span style="--0:#F0F6FC;--1:#1F2328">()</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9198A1;--1:#59636E">// On Exit</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FFA657;--1:#953800">cs.Surya.Surya.new</span><span style="--0:#F0F6FC;--1:#1F2328">()</span><span style="--0:#D2A8FF;--1:#6639BA">.terminate</span><span style="--0:#F0F6FC;--1:#1F2328">()</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="// On Startupcs.Surya.Surya.new().startServer()// On Exitcs.Surya.Surya.new().terminate()"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="information-and-models">Information and models</h2><a class="sl-anchor-link" href="#information-and-models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Information and models”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">version()</code></td>
+<td><code dir="auto">value</code> is <code dir="auto">{"protocol":1,"version":"0.1.1"}</code></td>
+</tr>
+<tr>
+<td><code dir="auto">capabilities()</code></td>
+<td>Tasks, formats, limits and GPU devices</td>
+</tr>
+<tr>
+<td><code dir="auto">models()</code></td>
+<td>Known models, their license and whether they are installed</td>
+</tr>
+<tr>
+<td><code dir="auto">verifyModel({model})</code></td>
+<td>Check the SHA-256 of every file</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="fetchmodeloptions">fetchModel({options})</h3><a class="sl-anchor-link" href="#fetchmodeloptions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “fetchModel({options})”</span></a></div>
+<p>Downloads the model from Hugging Face (about 0.84 GB for <code dir="auto">surya-2.5-q8</code>), resumes an
+interrupted download and verifies its hashes. This is the only method that uses
+the Internet with the <code dir="auto">local</code> backend.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="4d" class="wrap" style="--ecMaxLine:61ch"><code><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$result</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#F0F6FC;--1:#1F2328">$surya</span><span style="--0:#D2A8FF;--1:#6639BA">.fetchModel</span><span style="--0:#F0F6FC;--1:#1F2328">(New </span><span style="--0:#79C0FF;--1:#0550AE">object</span><span style="--0:#F0F6FC;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"acceptLicense"</span><span style="--0:#F0F6FC;--1:#1F2328">; </span><span style="--0:#FF7B72;--1:#CA212D">True</span><span style="--0:#F0F6FC;--1:#1F2328">))</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$result:=$surya.fetchModel(New object(&quot;acceptLicense&quot;; True))"><div></div></button></div></figure></div>
+<p>Options: <code dir="auto">model</code>, <code dir="auto">acceptLicense</code>, <code dir="auto">replace</code>, <code dir="auto">timeoutMs</code> (one hour).</p>
+<p><strong>Read the model’s license before you pass <code dir="auto">acceptLicense</code>.</strong> It is separate from the
+license of this component, and does not allow commercial use by organizations with
+more than 5M USD in revenue or funding, or competing with Datalab, unless they have an
+agreement with Datalab: <a href="https://huggingface.co/datalab-to/surya-ocr-2.5-gguf">model page</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="external-inference-service">External inference service</h2><a class="sl-anchor-link" href="#external-inference-service"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “External inference service”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="4d" class="wrap" style="--ecMaxLine:44ch"><code><div class="ec-line"><div class="code"><span style="--0:#F0F6FC;--1:#1F2328">$surya</span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#FFA657;--1:#953800">cs.Surya.Surya.new</span><span style="--0:#F0F6FC;--1:#1F2328">(New </span><span style="--0:#79C0FF;--1:#0550AE">object</span><span style="--0:#F0F6FC;--1:#1F2328">(\</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#A5D6FF;--1:#0A3069">"backend"</span><span style="--0:#F0F6FC;--1:#1F2328">; </span><span style="--0:#A5D6FF;--1:#0A3069">"http"</span><span style="--0:#F0F6FC;--1:#1F2328">; \</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#A5D6FF;--1:#0A3069">"backendURL"</span><span style="--0:#F0F6FC;--1:#1F2328">; </span><span style="--0:#A5D6FF;--1:#0A3069">"https://ocr.example.com"</span><span style="--0:#F0F6FC;--1:#1F2328">; \</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#A5D6FF;--1:#0A3069">"apiKey"</span><span style="--0:#F0F6FC;--1:#1F2328">; $key))</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$surya:=cs.Surya.Surya.new(New object(\  &quot;backend&quot;; &quot;http&quot;; \  &quot;backendURL&quot;; &quot;https://ocr.example.com&quot;; \  &quot;apiKey&quot;; $key))"><div></div></button></div></figure></div>
+<p>Any server with an OpenAI-compatible <code dir="auto">/v1/chat/completions</code> endpoint that runs
+Surya 2.5 works, such as <code dir="auto">llama-server</code> or vLLM. Page images are sent to it. Keys are only
+sent over HTTPS, or to this computer.</p>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/miyako/Surya/edit/main/component/Surya/Documentation/Classes/Surya.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/Surya/get-started/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Get started</span></span></a><a href="/Surya/docs/models/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Models and license</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
