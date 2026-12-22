@@ -396,7 +396,7 @@ class LiveContractTests(unittest.TestCase):
     def test_contract_names_every_required_check(self):
         feature, execution = LIVE_CONTRACT["feature"], LIVE_CONTRACT["execution"]
         paths = {entry["path"] for entry in feature["assertions"] + execution["assertions"]}
-        for required in ("/constructor", "/version", "/capabilities/value/tasks", "/verifyMissing/error/code", "/file/value/text",
+        for required in ("/constructor", "/version/value", "/capabilities/value/tasks", "/verifyMissing/error/code", "/file/value/text",
                          "/blob/value/text", "/pdf/value/page_count", "/layout/value/task", "/batch/value/failed", "/folderFiles",
                          "/async/server/callbacks", "/async/running/code", "/timeout/error/code", "/missingFile/error/code",
                          "/missingModel/error/code", "/server/start/value/started", "/server/stop/value/stopped", "/terminate/1/value",

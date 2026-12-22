@@ -9,6 +9,7 @@ sources, so the C++ sources, contracts, host fixture and docs stay bumpable.
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -51,6 +52,18 @@ class DestinationReleaseTests(unittest.TestCase):
     def git(self, *args):
         return subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True,
                               text=True, encoding="utf-8").stdout.strip()
+
+    def test_bump_leaves_no_stale_version_behind(self):
+        old = CONFIG["version"]
+        major, minor, patch_number = map(int, old.split("."))
+        new = f"{major}.{minor}.{patch_number + 1}"
+        bump_release.apply(self.root, new, REPOSITORY)
+        # Any other version is stale, also one that an earlier bump already missed.
+        for relative in ("tests/host/contract.json", "tests/host/Project/Sources/Methods/Smoke.4dm"):
+            with self.subTest(relative=relative):
+                text = (self.root / relative).read_text(encoding="utf-8")
+                self.assertEqual(set(re.findall(r"\d+\.\d+\.\d+", text)), {new})
+        self.assertIn(f'"tag": "{new}"', (self.root / "README.md").read_text(encoding="utf-8"))
 
     def test_current_surfaces_are_synchronized(self):
         _, updates = bump_release.plan(self.root, CONFIG["version"], REPOSITORY)

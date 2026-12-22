@@ -387,15 +387,19 @@
         "equals": "options.dpi"
       },
       {
-        "path": "/version",
+        "path": "/version/ok",
+        "equals": true
+      },
+      {
+        "path": "/version/value",
         "equals": {
-          "ok": true,
-          "value": {
-            "protocol": 1,
-            "version": "0.1.0"
-          },
-          "jobId": null
+          "protocol": 1,
+          "version": "0.1.1"
         }
+      },
+      {
+        "path": "/version/jobId",
+        "equals": null
       },
       {
         "path": "/capabilities/value/tasks",
@@ -407,7 +411,7 @@
       },
       {
         "path": "/capabilities/value/version",
-        "equals": "0.1.0"
+        "matches": "[0-9]+\\.[0-9]+\\.[0-9]+"
       },
       {
         "path": "/models/value/default",

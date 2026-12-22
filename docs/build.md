@@ -25,7 +25,7 @@ cmake --build build/fast --parallel && ctest --test-dir build/fast
 python3 scripts/ci_config.py download-tool4d --root .
 python3 scripts/ci_config.py assemble --root .
 python3 scripts/compile_component.py --root . --tool4d .tools/tool4d.app/Contents/MacOS/tool4d
-python3 scripts/package_component.py --root . --repository miyako/Surya --tag 0.1.0 --unpack-test
+python3 scripts/package_component.py --root . --repository miyako/Surya --tag VERSION --unpack-test
 ```
 
 `assemble` needs all three executables, built from the same commit. On one computer

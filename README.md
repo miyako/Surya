@@ -60,7 +60,7 @@ and enter `miyako/Surya`; or add it to `Project/Sources/dependencies.json` and
 {
   "version": 2100,
   "dependencies": {
-    "Surya": {"github": "miyako/Surya", "tag": "0.1.0"}
+    "Surya": {"github": "miyako/Surya", "tag": "0.1.1"}
   }
 }
 ```

@@ -1,5 +1,13 @@
 {
   "schema": 1,
   "profile": "cli-universal-v1",
-  "version_surfaces": []
+  "version_surfaces": [
+    {
+      "kind": "literal",
+      "path": "README.md",
+      "prefix": "\"miyako/Surya\", \"tag\": \"",
+      "suffix": "\"",
+      "count": 1
+    }
+  ]
 }
