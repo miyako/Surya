@@ -1,6 +1,6 @@
 {
   "name": "Surya",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Offline OCR, layout and table recognition for images and PDFs with Surya 2.5 through a native llama.cpp CLI",
   "license": "MIT",

@@ -4,7 +4,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release)
 endif()
-project(surya-cli VERSION 0.1.0 LANGUAGES C CXX)
+project(surya-cli VERSION 0.1.1 LANGUAGES C CXX)
 
 option(SURYA_LOCAL_BACKEND "Build llama.cpp for local inference" ON)
 option(SURYA_TESTS "Build the native unit tests" ON)

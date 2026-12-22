@@ -113,7 +113,7 @@ $surya:=cs.Surya.Surya.new(New object("backend"; "http"; "backendURL"; "https://
 
 | Command | Result |
 | --- | --- |
-| `surya-cli --version` | `{"protocol":1,"version":"0.1.0"}` |
+| `surya-cli --version` | `{"protocol":1,"version":"0.1.1"}` |
 | `surya-cli model fetch --accept-license` | Downloads and verifies the model |
 | `surya-cli --input scan.pdf --format markdown` | Text on standard output |
 | `surya-cli --request -` | One JSON request on standard input, one JSON response |

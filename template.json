@@ -6,6 +6,6 @@
   "cli": "surya-cli",
   "language": "cpp",
   "feature": "Offline OCR, layout and table recognition for images and PDFs with Surya 2.5 through a native llama.cpp CLI",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "feature_class": "Surya"
 }

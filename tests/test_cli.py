@@ -71,7 +71,7 @@ class CppCLI(unittest.TestCase):
 
     def test_version(self):
         result = self.run_cli("--version", fixture=None)
-        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b'{"protocol":1,"version":"0.1.0"}\n', b""))
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b'{"protocol":1,"version":"0.1.1"}\n', b""))
 
     def test_capabilities_and_help(self):
         value = json.loads(self.run_cli("--capabilities", fixture=None).stdout)
