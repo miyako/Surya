@@ -174,7 +174,7 @@ jobs:
       needs.preflight.result == 'success' &&
       needs.native.result == 'success' &&
       needs.windows_verify.result == 'success'
-    runs-on: [self-hosted, macOS, ARM64]
+    runs-on: macos-26
     env:
       FOURD_ENABLED: ${{ vars.FOURD_ENABLED }}
       TOOL4D_URL: ${{ vars.TOOL4D_URL }}
