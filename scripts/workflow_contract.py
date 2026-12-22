@@ -560,7 +560,7 @@ def validate(root=ROOT):
     for name, jobs in documents.items():
         for job_name, job in jobs["jobs"].items():
             if not (name == "ci" and job_name == "native") and "uses" not in job:
-                expected_runner = (["self-hosted", "macOS", "ARM64"] if job_name in {"assembly", "compile"} else
+                expected_runner = ("macos-26" if job_name in {"assembly", "compile"} else
                                    "windows-2022" if job_name in {"windows_stage", "windows_verify"}
                                    else "ubuntu-24.04")
                 require(job.get("runs-on") == expected_runner, "unsupported runner for the canonical profile")

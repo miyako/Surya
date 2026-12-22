@@ -52,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.configuration.outputs.matrix) }}
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.target == 'macos-arm64' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner }}
     env:
       TEST_CLI_LANGUAGE: ${{ matrix.language }}
       CLI_TARGET: ${{ matrix.target }}
