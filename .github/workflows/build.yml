@@ -186,8 +186,18 @@ jobs:
         with:
           ref: ${{ needs.preflight.outputs.source_sha }}
       - uses: actions/setup-python@v5
+        if: runner.environment == 'github-hosted'
         with:
           python-version: '3.12'
+      # actions/setup-python forces the hosted image tool cache path on macOS,
+      # which a self-hosted runner cannot create, so supply an isolated
+      # interpreter from the machine's own python3 instead.
+      - name: Provide Python for a self-hosted runner
+        if: runner.environment == 'self-hosted'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --quiet --upgrade pip
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - run: python scripts/ci_config.py validate --release --tag "$RELEASE_TAG"
       - uses: actions/download-artifact@v4
         with:
