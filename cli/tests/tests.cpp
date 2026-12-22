@@ -1,4 +1,5 @@
 // Native unit tests: surya-tests GROUP TESTS_DIR
+#include <cmath>
 #include <algorithm>
 #include <fstream>
 #include <iostream>
@@ -388,6 +389,13 @@ void test_document() {
     Script s({{Task::Ocr, kGood}});
     EQUAL(code_of([&] { process_document(s, {'x', 'y'}, {}, Limits{}, cancel); }), "unsupported_input");
     EQUAL(code_of([&] { process_document(s, {}, {}, Limits{}, cancel); }), "source_unreadable");
+    {  // float noise in the page size adds no pixel, a real fraction does
+        const double noisy = static_cast<double>(std::nextafter(533.33333F, 600.0F)) * 0.75;
+        CHECK(noisy > 400);
+        EQUAL(pdf_pixels(noisy, 200, 72, Limits{}).width, 400);
+        EQUAL(pdf_pixels(noisy, 200, 1200, Limits{}).width, 6667);
+        EQUAL(pdf_pixels(400.1, 200, 72, Limits{}).width, 401);
+    }
     if (PdfDocument::available()) {
         const auto read = [&](const char* name) { return read_source(data_dir + "/data/" + name, 1 << 24); };
         ProcessOptions o;
@@ -400,6 +408,13 @@ void test_document() {
             EQUAL(p["width"], i % 2 ? 200 : 400);
             EQUAL(p["height"], i % 2 ? 400 : 200);
         }
+        o.dpi = 720;  // the platform must report the exact page size, not one rounded to its own unit
+        o.pages = "1";
+        const auto fine = process_document(s, read("rotated.pdf"), o, Limits{}, cancel);
+        EQUAL(fine["pages"][0]["width"], 4000);
+        EQUAL(fine["pages"][0]["height"], 2000);
+        o.dpi = 72;
+        o.pages = "";
         // The black mark sits in the page's own top-left corner: rotation moves it clockwise.
         auto pdf = PdfDocument::open(read("rotated.pdf"), "");
         const auto dark = [&](int page, bool right, bool bottom) {
