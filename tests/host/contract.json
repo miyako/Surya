@@ -392,7 +392,7 @@
           "ok": true,
           "value": {
             "protocol": 1,
-            "version": "0.1.0"
+            "version": "0.1.1"
           },
           "jobId": null
         }
@@ -407,7 +407,7 @@
       },
       {
         "path": "/capabilities/value/version",
-        "equals": "0.1.0"
+        "equals": "0.1.1"
       },
       {
         "path": "/models/value/default",
