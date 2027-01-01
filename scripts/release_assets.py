@@ -17,7 +17,7 @@ from test_4d import _read_json, validate_status
 
 def verify_windows_executable(archive, config, manifest):
     """Bind the final archive's Windows executable to the accepted native build."""
-    expected = config["repository"] + ".4dbase/Resources/bin/Windows/" + config["cli"] + ".exe"
+    expected = config["repository"] + ".4dbase/Contents/Resources/bin/Windows/" + config["cli"] + ".exe"
     expected_hash = manifest.get("binary_sha256")
     if not isinstance(expected_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
         raise ValueError("Windows build evidence must identify the executable SHA256")

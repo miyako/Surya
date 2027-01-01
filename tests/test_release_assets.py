@@ -133,7 +133,7 @@ class ReleaseAssetsTests(unittest.TestCase):
         archive = self.root / self.report["artifact"]["path"]
         with zipfile.ZipFile(archive, "a") as packed:
             packed.writestr(
-                "example-component.4dbase/Resources/bin/windows/example-cli.exe",
+                "example-component.4dbase/Contents/Resources/bin/windows/example-cli.exe",
                 self.fixture.windows.read_bytes())
         self.report["artifact"].update(sha256=release_assets.sha256(archive), bytes=archive.stat().st_size)
         self.save()

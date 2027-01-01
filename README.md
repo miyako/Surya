@@ -60,7 +60,7 @@ and enter `miyako/Surya`; or add it to `Project/Sources/dependencies.json` and
 {
   "version": 2100,
   "dependencies": {
-    "Surya": {"github": "miyako/Surya", "tag": "0.1.1"}
+    "Surya": {"github": "miyako/Surya", "tag": "21.0.0"}
   }
 }
 ```
@@ -113,7 +113,7 @@ $surya:=cs.Surya.Surya.new(New object("backend"; "http"; "backendURL"; "https://
 
 | Command | Result |
 | --- | --- |
-| `surya-cli --version` | `{"protocol":1,"version":"0.1.1"}` |
+| `surya-cli --version` | `{"protocol":1,"version":"21.0.0"}` |
 | `surya-cli model fetch --accept-license` | Downloads and verifies the model |
 | `surya-cli --input scan.pdf --format markdown` | Text on standard output |
 | `surya-cli --request -` | One JSON request on standard input, one JSON response |

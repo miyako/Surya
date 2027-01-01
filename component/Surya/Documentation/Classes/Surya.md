@@ -195,7 +195,7 @@ cs.Surya.Surya.new().terminate()
 
 | Method | Purpose |
 | --- | --- |
-| `version()` | `value` is `{"protocol":1,"version":"0.1.1"}` |
+| `version()` | `value` is `{"protocol":1,"version":"21.0.0"}` |
 | `capabilities()` | Tasks, formats, limits and GPU devices |
 | `models()` | Known models, their license and whether they are installed |
 | `verifyModel({model})` | Check the SHA-256 of every file |
