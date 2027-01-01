@@ -58,7 +58,8 @@ class ReleaseAssetsTests(unittest.TestCase):
         self.evidence.write_text(json.dumps(self.report))
 
     def verify(self, signed=False):
-        with patch.object(release_assets, "commit", return_value=self.revision):
+        with patch.dict("os.environ", {"DISPATCH_SHA": "", "GITHUB_SHA": ""}), patch.object(
+                release_assets, "commit", return_value=self.revision):
             return release_assets.verify_assets(
                 self.root, "owner/example-component", "0.1.0", self.revision, signed)
 
@@ -304,7 +305,7 @@ class ReleaseAssetsTests(unittest.TestCase):
             "zip": {"stapled": False, "notarizedViaDMG": True, "origin": "final-mounted-accepted-DMG",
                     "sha256": self.report["artifact"]["sha256"]},
             "signedFiles": [{"path": path, "verified": True} for path in (
-                "Resources/bin/macOS/example-cli", "Libraries/lib4d-arm64.dylib")],
+                "Contents/Resources/bin/macOS/example-cli", "Contents/Libraries/lib4d-arm64.dylib")],
         }
         signing = dmg.with_name(name + "-signing.json")
         signing.write_text(json.dumps(proof))

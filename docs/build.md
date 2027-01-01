@@ -51,9 +51,24 @@ Preparation, once:
    stage `policy`, then merge the pull request it opens.
 4. **Windows signing canary** succeeds. It signs a test build and publishes nothing.
 
-Then, for each release: **Bump version** (not for the first one), then **Build** on `main`. Build
-takes the version from the source, builds and tests everything again, signs, loads the
-final ZIP in 4D, and only then creates the tag and the release.
+For each release, run **Build** on `main` once. Its `mode` input accepts
+`patch` (the default), `minor`, or `major`. The workflow reads the authoritative
+root `Info.plist`, bumps both bundle versions and every synchronized version
+surface, commits the prepared source, and uses the resulting prefix-free `x.y.z`
+version as the tag. It builds and tests everything from that prepared commit,
+signs, loads the final `Surya.zip` in 4D, and only then creates the tag and release.
+The ZIP contains `Surya.4dbase/Contents/Info.plist` with both versions matching
+the tag. There is no separate **Bump version** dispatch.
+
+`DISPATCH_SHA`/`github.sha` identifies the original workflow run for artifact and
+central-signing provenance; `RELEASE_SHA` identifies the prepared bump commit used
+for native evidence, acceptance, signing proofs, and the tag. If the selected
+branch moves, the run fails before bumping rather than rebasing or creating an
+unintended extra version. A re-run uses the original dispatch SHA; if an earlier
+attempt already pushed its prepared commit, the moved-branch guard stops the run
+instead of bumping again. Inspect that commit and the release state before
+authorizing recovery, and never delete, move, or overwrite an existing tag or
+release to recover.
 
 ## The site
 

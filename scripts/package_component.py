@@ -223,8 +223,8 @@ def package(root=ROOT, *, repository=None, tag=None, language=None, allow_input_
     destination.parent.mkdir(parents=True, exist_ok=True)
     entries = [(prefix + config["repository"] + ".4DZ", packed.getvalue(), 0o644)]
     info_path = root / "Info.plist"
-    if not info_path.is_file():
-        raise ValueError("missing Info.plist for component package")
+    if not info_path.is_file() or info_path.is_symlink():
+        raise ValueError("missing regular Info.plist for component package")
     entries.append((prefix + "Info.plist", info_path.read_bytes(), 0o644))
     for name, path in files:
         if name.startswith("Project/"):

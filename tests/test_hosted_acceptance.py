@@ -174,7 +174,7 @@ class HostedAcceptanceTests(unittest.TestCase):
                     "unsignedZIPHashSHA256": unsigned["sha256"],
                     "hostValidation": "required-after-signing",
                     "signedFiles": [{"path": path, "verified": True} for path in (
-                        "Resources/bin/macOS/example-cli", "Libraries/lib4d-arm64.dylib")],
+                        "Contents/Resources/bin/macOS/example-cli", "Contents/Libraries/lib4d-arm64.dylib")],
                     "notarization": {"status": "Accepted",
                                      "submissionUUID": "12345678-1234-4321-8765-123456789abc"},
                     "dmg": {"stapled": True, "validated": True, "sha256": accept_hosted.sha256(dmg)},

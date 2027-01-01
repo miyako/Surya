@@ -279,6 +279,14 @@ class DeliveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "package.json version"):
             self.package()
 
+    def test_plist_version_must_match_the_release_tag(self):
+        path = self.root / "Info.plist"
+        info = plistlib.loads(path.read_bytes())
+        info["CFBundleShortVersionString"] = "9.0.0"
+        path.write_bytes(plistlib.dumps(info, sort_keys=False))
+        with self.assertRaisesRegex(ValueError, "Info.plist"):
+            self.package()
+
     def test_wrong_4d_project_namespace_and_catalog(self):
         settings = self.project.parent / "Sources/settings.4DSettings"
         original = settings.read_text()

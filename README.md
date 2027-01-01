@@ -148,11 +148,14 @@ python3 scripts/build_cli.py --target macos-arm64
 python3 -m unittest discover -s tests -p test_cli.py
 ```
 
-[AGENTS.md](AGENTS.md) is the implementation and acceptance playbook. The four
-workflows (`build.yml`, `bump-version.yml`, `ci.yml` and the signing canary
-`windows-signing.yml`) are fixed by `workflow-contract.json` and checked by
+[AGENTS.md](AGENTS.md) is the implementation and acceptance playbook. The three
+workflows (`build.yml`, `ci.yml` and the signing canary `windows-signing.yml`)
+are fixed by `workflow-contract.json` and checked by
 `python3 scripts/workflow_contract.py --root .` (install
-`tooling/requirements-workflow.txt` first). Releases are signed on both platforms;
+`tooling/requirements-workflow.txt` first). The main-only **Build** dispatch
+accepts `mode` (`patch` by default), bumps the root `Info.plist` and synchronized
+version surfaces, and publishes the resulting prefix-free version after all
+acceptance and signing gates. Releases are signed on both platforms;
 the credentials are the repository owner's to set, with
 `scripts/set-release-secrets.sh`: see
 [the setup guide](AGENTS.md#user-owned-credential-setup-and-reuse).

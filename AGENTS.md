@@ -1,5 +1,16 @@
 # 4D CLI component: THINK / ASK → RUN playbook
 
+## Surya migration and release override
+
+The root `Info.plist` is the authoritative component version surface. Packages
+use `<repository>.4dbase/Contents/`, including `Contents/Info.plist`, resources,
+libraries, documentation, and the nested `.4DZ`. The single main-only **Build**
+`workflow_dispatch` accepts `mode` (patch by default), reads and bumps the plist,
+synchronizes every registered version surface, commits the prepared source, and
+uses the bumped prefix-free version as the release tag. The former standalone
+version-bump workflow is retired. Existing tags, releases, and signing-policy
+entries are preserved; all validation and signing gates remain mandatory.
+
 This is the canonical implementation and acceptance guide. Read `README.md`,
 `template.json`, this file, class documentation, relevant scripts and host tests
 before editing. This is a **real 4D component**, not a native 4D plug-in: its
@@ -90,15 +101,15 @@ not excuse an incompatible tag format.
 
 Migration is read-only for published history: version planning considers the
 highest numeric stable version across both `X.Y.Z` and legacy `vX.Y.Z` tags,
-ignoring prerelease/build-metadata and unrelated tags. Bump version increments
-the greater of the current source version and that stable history (or source
-alone when no stable tag exists). Each successful Bump increments authoritative
-source; it never reuses an earlier bump candidate. Only Build creates a new prefix-free
-tag at the accepted dispatch SHA; do not rename, move, delete or automatically alias old
-tags/releases, or reuse their acceptance/signing evidence. Existing consumers
-pinned to old tags stay unchanged until explicitly migrated. Signing policy
-entries remain exact prefix-free versions; the policy is not rewritten or
-weakened during migration.
+ignoring prerelease/build-metadata and unrelated tags. The combined Build
+increments the greater of the authoritative root plist/source version and that
+stable history (or source alone when no stable tag exists). Each successful
+version bump increments authoritative source; it never reuses an earlier bump
+candidate. Only Build creates a new prefix-free tag at the accepted prepared
+commit SHA; do not rename, move, delete or automatically alias old tags/releases,
+or reuse their acceptance/signing evidence. Existing consumers pinned to old tags
+stay unchanged until explicitly migrated. Signing policy entries remain exact
+prefix-free versions; the policy is not rewritten or weakened during migration.
 
 ### Scope and stop rules
 
@@ -596,17 +607,27 @@ failed status/phase reports. This is a starter identity/wiring regression,
 `--tag` validates package/version identity; it does not create/push/publish a tag.
 For approved hosted publication only, set Actions **variable**
 `FOURD_ENABLED=true`; `TOOL4D_URL` / `TOOL4D_SHA256` are optional paired overrides
-of the approved public `package.json.tool` pin, not required secrets. Use manual
-Bump version to commit synchronized source metadata to an explicitly selected
-branch, then separately authorize Build on main for that immutable dispatch SHA.
-Build derives the version from source; it does not bump it. Jobs compile after
-assembly and host-test the unpacked package before publishing `<repository>.zip`.
-Only the source-version commit and publication jobs receive built-in
-`GITHUB_TOKEN` write permission; no personal token is required. Branch rules
-must permit the bot's non-force commit to the selected branch; rejection fails
-closed rather than bypassing protection.
+of the approved public `package.json.tool` pin, not required secrets. Use the
+combined Build dispatch on main to read the root `Info.plist`, bump and synchronize
+source metadata, prepare the immutable release commit, and publish that prepared
+version after acceptance. Jobs compile after assembly and host-test the unpacked
+package before publishing `<repository>.zip`. Only the source-version commit and
+publication jobs receive built-in `GITHUB_TOKEN` write permission; no personal
+token is required. Branch rules must permit the bot's non-force commit to the
+selected branch; rejection fails closed rather than bypassing protection.
 
-### CI and two manual release-facing actions
+### CI and the combined manual Build action
+
+Use one main-only **Build** `workflow_dispatch` for the complete release. Its
+`mode` input accepts patch/minor/major (default patch). The Build preflight reads
+the root `Info.plist`, bumps and synchronizes all registered version surfaces,
+commits the prepared source, and validates the immutable prepared commit and main
+ancestry before reusable CI. The bumped prefix-free version is the release tag;
+no separate bump dispatch, version/tag input, or automatic tag-push release is
+used. CI remains nonpublishing. Existing tags, releases, signing policy, package,
+compiler, runtime, provenance, signing and acceptance gates remain mandatory.
+Auxiliary workflows retain their own contracts and are not version-bump entry
+points.
 
 #### Workflow adoption and reference boundaries
 
@@ -620,13 +641,13 @@ Reference workflows inspected December 7, 2026:
 | Reference | Observed responsibilities and differences |
 | --- | --- |
 | [miyako/shadow](https://github.com/miyako/shadow/actions) | Builds Rust CLI macOS universal and Windows x64 assets, then assembles the component. Its current display names are `Build & Release`, `Bump Version`, `CI`; Build takes tag/prerelease inputs, uses alternate Apple secret names, permits skipped signing and packages source. Use its component/CLI separation, not those weaker release gates. |
-| [miyako/docling-4d](https://github.com/miyako/docling-4d/actions) | Uses `Build`, `Bump version`, `CI`, immutable input-free main Build, source-only semantic bumps, native artifacts, dependency notices/model preparation, optional policy-gated signing with the six canonical names and final compiled-host acceptance. Its current policy is unsigned. It also contains component packaging: take the CLI/dependency build lessons, not an assumption that every standalone CLI needs tool4d. |
+| [miyako/docling-4d](https://github.com/miyako/docling-4d/actions) | Use its CLI/dependency build and component-packaging lessons; this template combines version bump and publication in Build while preserving native artifact and acceptance gates. |
 
-For this template, **Build**, **Bump version**, **CI** are the exact required
-display names and files are `build.yml`, `bump-version.yml`, `ci.yml`.
-The reference URL is not authority to rename them, add tag inputs, skip signing
-when required, stage arbitrary files or remove existing evidence gates.
-The user's three names do not imply automatic chaining.
+For this template, **Build** (`build.yml`) and **CI** (`ci.yml`) are the
+required release entry points; auxiliary workflows remain subject to their declared
+contracts. The reference URL is not authority to rename them, add tag inputs, skip
+signing when required, stage arbitrary files or remove existing evidence gates.
+The required entry points do not imply automatic chaining.
 If the CLI lives in a separate repository, native CLI builds/tests, pinned
 dependencies/notices, signing and CLI asset validation belong there; the
 component repository still owns assembly, actual compilation, package-host
@@ -652,8 +673,8 @@ python3 scripts/workflow_contract.py --root . --repository OWNER/REPOSITORY
 The first command is offline structural validation; the second explicitly
 opts into read-only GitHub metadata checks using `gh`. It validates the local
 component identity/workflow semantics, checkout GitHub origin and exact canonical identity,
-exactly four active registered workflow names/paths (the three release
-workflows plus the non-release `windows-signing.yml` canary), default-branch
+the required active registered workflow names/paths (Build, CI, and the
+non-release `windows-signing.yml` canary), default-branch
 workflow blob hashes matching the validated local files, and the six repository
 secret names/timestamps. Missing/renamed/disabled/extra/stale workflows or missing
 names return failed JSON and exit 2. Unavailable permissions/network/tooling
@@ -683,10 +704,11 @@ publication authorization.
 
 #### Enforced generated contract and bounded configuration
 
-The checked-in `ci.yml` (**CI**), `bump-version.yml` (**Bump version**) and
-`build.yml` (**Build**) are the three canonical release workflows inherited by
-destination repositories. There is no additional workflow generator. A fourth
-checked-in file, `windows-signing.yml` (**Windows signing canary**), is
+The checked-in **Build** (`build.yml`) and **CI** (`ci.yml`) are the canonical
+release entry points. The combined Build performs version bump and prepared-source
+preflight; auxiliary workflows remain subject to their own declared contracts.
+There is no additional workflow generator. The auxiliary
+checked-in file `windows-signing.yml` (**Windows signing canary**) is
 inherited verbatim and is not a release entry point: it is the manual
 `workflow_dispatch`-only probe the central signing service's enrollment
 automation requires, it grants no default permission, pins the central signer
@@ -711,7 +733,7 @@ destination changes the pin, and re-prove the canary after any such change. `scr
 (trigger, permissions, concurrency, job chain, guard shape, pinned actions,
 `merge-multiple: true` and the exact `evidence.json` / `original/` / `signed/`
 layout) so a derived repository cannot weaken it while making it work. Do not
-add a fifth workflow; validation requires exactly these four files.
+add an undeclared workflow; validation requires the declared files.
 Before initialization or local workflow tests:
 
 ```sh
@@ -721,7 +743,7 @@ python3 scripts/workflow_contract.py --root .
 
 Use a local virtual environment when appropriate. This pinned YAML parser is
 development tooling, not a component runtime dependency. Validation never
-dispatches, builds, publishes or accesses credentials. CI and both manual actions
+dispatches, builds, publishes or accesses credentials. CI and the combined Build
 enforce it before their work; initialization rejects an invalid inherited
 contract before destination writes.
 
@@ -777,9 +799,9 @@ failed its signing stage on exactly this, after every unsigned gate had passed.
 | Nonpublishing hosted inspection | Actions **CI**, with hosted 4D opt-in |
 | Windows signing enrollment probe | Actions **Windows signing canary** (`windows-signing.yml`), `main` only, after replacing its inherited guards; never a release |
 | Required workflow credential-name setup | User-owned setup guide/helper below plus name-only readiness check; never agent-executed |
-| Source-only version update | Actions **Bump version**, explicitly selected branch, patch/minor/major |
-| Authorized publication | Actions **Build**, main, no inputs |
-| Internal source-version stage | `release_source.py bump`; synchronized source metadata commit only |
+| Combined version bump and publication | Actions **Build**, main, mode patch/minor/major (default patch) |
+| Authorized publication | Actions **Build**, main, same dispatch and bumped version |
+| Internal source-version stage | `release_source.py bump` within Build; synchronized source metadata commit only |
 | Internal build/release stages | `release_source.py` preflight → reusable CI → `accept_hosted.py` / `sign_release.py` → `release_assets.py` / `release_ref.py` |
 
 Do not replace these stages with hand-assembled per-project checks. Before
@@ -851,65 +873,65 @@ It never publishes or marks unexecuted Intel/Windows 4D as passed. Its default
 inspection path is unsigned; release signing follows `release-policy.json` as
 documented below.
 
-Keep exactly `.github/workflows/ci.yml` (**CI**), `bump-version.yml`
-(**Bump version**) and `build.yml` (**Build**). CI remains nonpublishing.
-**Actions → Bump version → Run workflow** accepts **mode** patch/minor/major,
-default patch. Explicitly select the branch to receive the source-only version
-commit; it is not restricted to main. `scripts/release_source.py bump` validates
-the immutable dispatch SHA, clean checkout and current synchronized version
-surfaces before writes. The selected branch's current remote HEAD must equal
-the dispatch SHA exactly; if it moved, Bump fails rather than rebasing or
-switching revisions. It stages bounded surfaces, commits only synchronized
-source metadata and non-force pushes only that selected branch. It creates no
-tag, build, release or workflow dispatch, and never starts Build automatically.
-Its `next_version` call bumps the greater of the current authoritative source
-version and the highest stable `X.Y.Z`/legacy `vX.Y.Z` history, ignoring
-prereleases and build metadata. With no stable tag, it bumps source alone
-(initial `0.1.0` becomes `0.1.1` with patch). Every successful Bump increments
-source; there is no old retry-candidate reuse. The bounded version plan updates
-only validated configured source surfaces: package/template,
-selected-language version declarations, current CLI/class docs and version
-contracts. It must not rewrite dependencies, history or arbitrary feature data.
+Keep the required **Build** (`build.yml`) and **CI** (`ci.yml`) release entry
+points; auxiliary workflows remain governed by their declared contracts. CI
+remains nonpublishing. **Actions → Build → Run workflow** accepts **mode**
+patch/minor/major, default patch. The dispatch checks out the original immutable
+`github.sha`, reads the root `Info.plist`, bumps and synchronizes every registered
+version surface, commits the prepared source, and preflights that prepared commit.
+The original dispatch must be an ancestor of the prepared commit and of `main`.
+`DISPATCH_SHA` / `github.sha` identifies the original run and its artifact metadata;
+`RELEASE_SHA` identifies the prepared commit used for native manifests, acceptance
+evidence, signing proofs and the new prefix-free tag. The prepared commit is passed
+through reusable CI, acceptance, assembly, compilation, signing and publication.
+Signing policy comes only from `release-policy.json`; there is no separate version,
+tag, bump or signing input. After exact final-host acceptance, `release_assets.py`
+verifies the downloaded assets and evidence before creating the bumped prefix-free
+tag and release. Existing tags/releases are never moved, deleted, overwritten or
+automatically aliased.
+
+The version plan uses the greater of the authoritative plist/source version and
+the highest stable `X.Y.Z`/legacy `vX.Y.Z` history, ignoring prereleases and build
+metadata. It updates only validated configured source surfaces: plist, package/template,
+selected-language version declarations, current CLI/class docs and version contracts.
+It must not rewrite dependencies, history, signing policy or arbitrary feature data.
 Feature adaptations adding version fields must extend this bounded registry.
 
-**Actions → Build → Run workflow** requires **main** and has no inputs. There is no version, tag, bump, mode or
-signing input; signing follows `release-policy.json`.
-It checks out the immutable full `github.sha` selected at dispatch, not a later
-branch HEAD, and derives stable prefix-free `X.Y.Z` from synchronized source
-metadata. Before expensive reusable CI, `release_source.py` preflight requires
-a main dispatch, checkout HEAD exactly equal to `github.sha`, and clean/exact
-source. It validates every version surface with `bump_release.plan` at the
-same source version, requires that source version to exceed stable published
-`X.Y.Z`/legacy `vX.Y.Z` tag history, and checks remote tag/release collisions
-and main ancestry. Preflight refreshes remote-tracking refs but mutates no source
-or release. Main may advance later:
-the dispatch SHA must remain in main's ancestry, but Build never switches SHA
-to follow the newer main HEAD.
-Build never commits version changes. Its full dispatch SHA is passed unchanged
-to reusable CI, acceptance and every assembly/compiler/signing/publication
-checkout; all existing package/compiler/runtime/provenance/signing gates remain.
-CI handles branch pushes, PRs and dispatch, never tags; the bot's `GITHUB_TOKEN`
-source-version commit does not recursively trigger CI. Build explicitly calls reusable CI
-with `release_call:true` to avoid a second optional compiled inspection.
-The same input commit must bind all native manifests and acceptance evidence.
-Signing policy is read at that exact dispatch SHA; there is no manual override.
+The bump requires a clean checkout at the original dispatch SHA and a selected
+branch remote HEAD exactly equal to that SHA. If the branch moved, the run fails
+rather than rebasing or switching revisions. A re-run starts from the original
+dispatch SHA; if an earlier attempt already pushed a prepared commit, the
+moved-branch guard stops it instead of silently creating another bump. Inspect
+that commit and the release state before authorizing any recovery. The prepared
+commit and version are never reused from an unrelated branch or from old
+acceptance/signing evidence.
+
+Before expensive reusable CI, `release_source.py` preflight validates the prepared
+checkout, all synchronized surfaces, stable-version history, remote tag/release
+collisions and main ancestry. Main may advance later, but the prepared SHA remains
+immutable and is never switched to a newer branch HEAD. CI handles branch pushes,
+PRs and dispatch, never tags; the bot's source-version commit does not recursively
+trigger CI. Build explicitly calls reusable CI with `release_call:true` to avoid a
+second optional compiled inspection. The same prepared commit must bind all native
+manifests and acceptance evidence; the original dispatch SHA remains bound to
+run/artifact and central-signing provenance.
+
 Only after compilation and exact final-host success does `release_assets.py`
-verify downloaded ZIP/DMG/proof bytes, accepted hashes/sizes, revision, native
-manifests and full source/final-host contracts. It also checks that the Windows
-executable inside the final ZIP matches the accepted Windows build manifest;
-when central signing is required, the manifest additionally binds central
-evidence and the locally verified Authenticode signature. It then verifies main ancestry,
-checks remote tag/release collisions again, atomically creates a new
-prefix-free `X.Y.Z` tag at the accepted SHA and invokes `gh release create --verify-tag`
-with a literal validated asset list. GitHub's create-ref API rejects collisions
-even at the same SHA; no force/update/delete operation or release clobber is used.
-No automatic tag-push release trigger exists.
-Failed builds leave source metadata unchanged and create no tag/release before
-final asset acceptance. An authorized retry of Build can use the same source
-version when no remote collision exists; it does not require another bump.
-A failure after tag creation retains the tag and requires explicit inspection;
-never delete/force a tag, overwrite a release or pretend a failed stage passed.
-Do not manually dispatch publication or create a tag without user permission.
+verify downloaded ZIP/DMG/proof bytes, accepted hashes/sizes, prepared revision,
+native manifests and full source/final-host contracts. It also checks that the
+Windows executable inside the final ZIP matches the accepted Windows build
+manifest; when central signing is required, the manifest additionally binds
+central evidence and the locally verified Authenticode signature. It then verifies
+main ancestry, checks remote tag/release collisions again, atomically creates a
+new prefix-free `X.Y.Z` tag at the prepared SHA and invokes
+`gh release create --verify-tag` with a literal validated asset list. GitHub's
+create-ref API rejects collisions even at the same SHA; no force/update/delete
+operation or release clobber is used. No automatic tag-push release trigger exists.
+Failed builds create no tag/release before final asset acceptance; a source bump
+commit may already have been pushed, so inspect it rather than assuming the source
+is unchanged. A failure after tag creation retains the tag and requires explicit
+inspection; never delete/force a tag, overwrite a release or pretend a failed stage
+passed. Do not manually dispatch publication or create a tag without user permission.
 The new workflow is not available in the default template before its PR merges.
 
 ## 7. Report evidence, not assumptions
@@ -1024,7 +1046,8 @@ uses hardened runtime/timestamp verification, fails closed, requires notarizatio
 failure, and tests the exact final signed ZIP's unpacked compiled component.
 Bare CLI executables are not stapled: the DMG is the notarized/stapled container.
 The ZIP is repacked from its actual final mounted component, preserving the
-existing `.4dbase` layout without introducing an application `Contents/` tree.
+approved `.4dbase/Contents/` layout, including `Contents/Info.plist`, resources,
+libraries, documentation and the nested `.4DZ`.
 
 ### Version policy and Apple secrets
 
@@ -1039,8 +1062,8 @@ malformed policy fails closed. Commit policy before running Build.
 Apple's `--require-apple-signing` can only escalate, never downgrade policy;
 Build has no signing input.
 
-Windows signing stages only the native `Resources/bin/Windows/<cli>.exe`,
-passing the run-specific unsigned artifact ID and digest to
+Windows signing stages only the native `Contents/Resources/bin/Windows/<cli>.exe`
+in the packaged component, passing the run-specific unsigned artifact ID and digest to
 `miyako/4d-windows-signing/.github/workflows/sign-windows.yml` pinned at
 `8c4ca99b3b7b373683a15901226d9bc28b86f972`. The central reusable workflow
 enforces repository/workflow/event authorization before Azure login; no
@@ -1165,9 +1188,8 @@ Inspect the **actual destination workflow** before recommending secrets.
 This template's [Build workflow](.github/workflows/build.yml) passes the
 seven names above only to its `apple_signing == 'true'` step (six required, the
 identity pin optional); its
-[CI workflow](.github/workflows/ci.yml),
-[Bump version workflow](.github/workflows/bump-version.yml) and unsigned releases
-do not consume them. Nevertheless all six names are required for complete
+[CI workflow](.github/workflows/ci.yml) and unsigned releases do not consume them.
+Nevertheless all six names are required for complete
 repository workflow setup. An explicitly Windows-only standalone CLI is outside
 this Apple-release setup contract. Do not change policy or triggers merely to
 use a helper.
@@ -1242,11 +1264,12 @@ or repositories updated. After user completion, inspect names/timestamps again
 (the six required names; `CODESIGN_APPLE_ID` only if the user pinned one); never
 inspect their values.
 Setup alone changes neither signing policy nor publication authorization.
-Separate user permission is required for main-only **Build**, which has no
-inputs; version comes from synchronized source at the immutable dispatch SHA. **Bump version** is a separately authorized,
-source-only patch/minor/major action on the explicitly selected branch.
-Never dispatch Build as a setup check, invent version/tag/bump inputs or a tag-push trigger,
-or prefix component SemVer tags with `v`.
+Separate user permission is required for the main-only **Build** dispatch, whose
+`mode` input selects patch/minor/major (default patch). The workflow reads the
+authoritative root plist, prepares the synchronized source commit, and derives
+the prefix-free tag from that prepared version. Never dispatch Build as a setup
+check, invent version/tag/signing inputs or a tag-push trigger, or prefix
+component SemVer tags with `v`.
 
 ## Official convention references
 

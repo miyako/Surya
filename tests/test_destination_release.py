@@ -9,6 +9,7 @@ sources, so the C++ sources, contracts, host fixture and docs stay bumpable.
 
 import json
 import os
+import plistlib
 import re
 import shutil
 import subprocess
@@ -36,7 +37,7 @@ class DestinationReleaseTests(unittest.TestCase):
         for name in ("component", "cli", "tests/host", ".github/workflows", "scripts", "tooling"):
             shutil.copytree(ROOT / name, self.root / name,
                             ignore=shutil.ignore_patterns("__pycache__", "bin", "DerivedData", "Libraries"))
-        for name in ("template.json", "package.json", "README.md", "release-policy.json",
+        for name in ("template.json", "package.json", "README.md", "Info.plist", "release-policy.json",
                      "workflow-contract.json", "tests/test_cli.py", "tests/cli-contract.json"):
             shutil.copy2(ROOT / name, self.root / name)
         self.git("init", "-q", "--initial-branch=main")
@@ -75,15 +76,30 @@ class DestinationReleaseTests(unittest.TestCase):
         self.assertNotEqual(new, old)
         result = bump_release.apply(self.root, new, REPOSITORY, stage=True)
         changed = set(result["changed_paths"])
-        self.assertTrue({"template.json", "package.json", "cli/main.cpp", "cli/CMakeLists.txt",
+        self.assertTrue({"template.json", "package.json", "Info.plist", "cli/main.cpp", "cli/CMakeLists.txt",
                          "README.md", "component/Surya/Documentation/Classes/Surya.md",
                          "tests/host/Project/Sources/Methods/Smoke.4dm", "tests/host/contract.json", "tests/test_cli.py"} <= changed, changed)
         self.assertEqual(set(self.git("diff", "--cached", "--name-only").splitlines()), changed)
         self.assertIn(f'kVersion = "{new}"', (self.root / "cli/main.cpp").read_text(encoding="utf-8"))
         self.assertIn(f"VERSION {new} ", (self.root / "cli/CMakeLists.txt").read_text(encoding="utf-8"))
         self.assertIn(f'"version":"{new}"', (self.root / "tests/test_cli.py").read_text(encoding="utf-8"))
+        info = plistlib.loads((self.root / "Info.plist").read_bytes())
+        self.assertEqual(info["CFBundleShortVersionString"], new)
+        self.assertEqual(info["CFBundleVersion"], new)
         self.assertEqual(bump_release.plan(self.root, new, REPOSITORY)[1], {})
         self.assertEqual(bump_release.apply(self.root, new, REPOSITORY)["changed_paths"], [])
+
+    def test_plist_mismatch_fails_before_any_version_writes(self):
+        path = self.root / "Info.plist"
+        info = plistlib.loads(path.read_bytes())
+        info["CFBundleVersion"] = "0.0.1"
+        path.write_bytes(plistlib.dumps(info, sort_keys=False))
+        with self.assertRaisesRegex(ValueError, "Info.plist"):
+            bump_release.plan(self.root, "21.0.1", REPOSITORY)
+        self.assertEqual(json.loads((self.root / "template.json").read_text())["version"],
+                         CONFIG["version"])
+        self.assertEqual(json.loads((self.root / "package.json").read_text())["version"],
+                         CONFIG["version"])
 
     def test_upstream_pins_and_schema_version_are_not_component_versions(self):
         bump_release.apply(self.root, "9.8.7", REPOSITORY)
