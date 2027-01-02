@@ -244,8 +244,8 @@ class AdoptionTests(unittest.TestCase):
     def test_package_tool_defaults_and_complete_override_precedence(self):
         with patch.dict(os.environ, {}, clear=True):
             url, digest = ci_config.resolve_tool_pin(self.root)
-        self.assertIn("/20.x/20.7/101905/mac/tool4d_arm64.tar.xz", url)
-        self.assertEqual(digest, "40a5d177a4f73165f52abf6ec8000249d81411c41353ccf258cece8e74639261")
+        self.assertIn("/21.x/21.0/100422/mac/tool4d_arm64.tar.xz", url)
+        self.assertEqual(digest, "4a7ef4b26091bf77761956f9b939c83f441902ce77c25952e0eda18a36497b07")
         with patch.dict(os.environ, {"TOOL4D_URL": "", "TOOL4D_SHA256": ""}, clear=True):
             self.assertEqual(ci_config.resolve_tool_pin(self.root), (url, digest))
         with patch.dict(os.environ, {"TOOL4D_URL": url, "TOOL4D_SHA256": "1" * 64}, clear=True):

@@ -49,7 +49,7 @@ class PlaybookTests(unittest.TestCase):
 
     def test_versioned_public_pin_and_cross_platform_checkout_policy(self):
         tool = json.loads((ROOT / "package.json").read_text())["tool"]
-        self.assertEqual(tool["build"], "101905")
+        self.assertEqual(tool["build"], "100422")
         self.assertEqual(len(tool["sha256"]), 64)
         attributes = (ROOT / ".gitattributes").read_text()
         self.assertIn("* text=auto eol=lf", attributes)

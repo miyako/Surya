@@ -301,7 +301,7 @@ class BumpReleaseTests(unittest.TestCase):
         self.assertIn('name = "third-party"\nversion = "0.1.0"', cargo.read_text())
         self.assertIn('third-party = "0.1.0"', manifest.read_text())
         self.assertIn('["0.1.0"]', policy.read_text())
-        self.assertEqual(json.loads((self.root / "package.json").read_text())["tool"]["version"], "20.7")
+        self.assertEqual(json.loads((self.root / "package.json").read_text())["tool"]["version"], "21.0")
 
     def test_injected_go_version_assignment(self):
         self.configure()
