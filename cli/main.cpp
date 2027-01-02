@@ -24,7 +24,7 @@
 
 namespace {
 
-constexpr std::string_view kVersion = "0.1.1";
+constexpr std::string_view kVersion = "21.0.0";
 
 using namespace surya;
 

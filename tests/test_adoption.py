@@ -107,7 +107,7 @@ class AdoptionTests(unittest.TestCase):
         return [
             {"nameWithOwner": "owner/AdoptionTest"},
             [{"name": name, "path": ".github/workflows/" + file + ".yml", "state": "active"}
-             for file, name in (("build", "Build"), ("bump-version", "Bump version"), ("ci", "CI"),
+             for file, name in (("build", "Build"), ("ci", "CI"),
                                 ("windows-signing", "Windows signing canary"))],
             [{"name": name, "updatedAt": "2026-12-07T00:00:00Z"}
              for name in sorted(workflow_contract.REQUIRED_SECRETS)],
@@ -244,8 +244,8 @@ class AdoptionTests(unittest.TestCase):
     def test_package_tool_defaults_and_complete_override_precedence(self):
         with patch.dict(os.environ, {}, clear=True):
             url, digest = ci_config.resolve_tool_pin(self.root)
-        self.assertIn("/20.x/20.7/101905/mac/tool4d_arm64.tar.xz", url)
-        self.assertEqual(digest, "40a5d177a4f73165f52abf6ec8000249d81411c41353ccf258cece8e74639261")
+        self.assertIn("/21.x/21.0/100422/mac/tool4d_arm64.tar.xz", url)
+        self.assertEqual(digest, "4a7ef4b26091bf77761956f9b939c83f441902ce77c25952e0eda18a36497b07")
         with patch.dict(os.environ, {"TOOL4D_URL": "", "TOOL4D_SHA256": ""}, clear=True):
             self.assertEqual(ci_config.resolve_tool_pin(self.root), (url, digest))
         with patch.dict(os.environ, {"TOOL4D_URL": url, "TOOL4D_SHA256": "1" * 64}, clear=True):
@@ -351,13 +351,13 @@ class AdoptionTests(unittest.TestCase):
         archive = Path(report["artifact"]["path"])
         self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), report["artifact"]["sha256"])
         with zipfile.ZipFile(archive) as packed:
-            self.assertIn(b"Copyright 2009 The Go Authors.", packed.read("AdoptionTest.4dbase/Resources/licenses/Go-LICENSE.txt"))
-            syntax = packed.read("AdoptionTest.4dbase/Resources/en.lproj/syntaxEN.json")
+            self.assertIn(b"Copyright 2009 The Go Authors.", packed.read("AdoptionTest.4dbase/Contents/Resources/licenses/Go-LICENSE.txt"))
+            syntax = packed.read("AdoptionTest.4dbase/Contents/Resources/en.lproj/syntaxEN.json")
             self.assertIn(b"Identifier", syntax)
             self.assertNotIn(b"Greeting", syntax)
-            self.assertEqual(packed.getinfo("AdoptionTest.4dbase/Resources/bin/macOS/adoption-cli").external_attr >> 16 & 0o777, 0o755)
-            self.assertIn("AdoptionTest.4dbase/Libraries/lib4d-arm64.dylib", packed.namelist())
-            with zipfile.ZipFile(io.BytesIO(packed.read("AdoptionTest.4dbase/AdoptionTest.4DZ"))) as project:
+            self.assertEqual(packed.getinfo("AdoptionTest.4dbase/Contents/Resources/bin/macOS/adoption-cli").external_attr >> 16 & 0o777, 0o755)
+            self.assertIn("AdoptionTest.4dbase/Contents/Libraries/lib4d-arm64.dylib", packed.namelist())
+            with zipfile.ZipFile(io.BytesIO(packed.read("AdoptionTest.4dbase/Contents/AdoptionTest.4DZ"))) as project:
                 self.assertIn("Project/", project.namelist())
                 self.assertFalse(any(name.endswith(".4dm") for name in project.namelist()))
         shutil.copy2(archive, destination / archive.name)

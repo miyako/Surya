@@ -4,12 +4,12 @@
     "casesPath": "/cases",
     "cases": [
       {
-        "stdout": "{\"protocol\":1,\"version\":\"0.1.1\"}\n",
+        "stdout": "{\"protocol\":1,\"version\":\"21.0.0\"}\n",
         "stderr": "",
         "exitCode": 0,
         "value": {
           "protocol": 1,
-          "version": "0.1.1"
+          "version": "21.0.0"
         }
       },
       {
@@ -394,7 +394,7 @@
         "path": "/version/value",
         "equals": {
           "protocol": 1,
-          "version": "0.1.1"
+          "version": "21.0.0"
         }
       },
       {
@@ -797,7 +797,7 @@
         "path": "/renamedExecutable",
         "equals": {
           "ok": true,
-          "stdout": "{\"protocol\":1,\"version\":\"0.1.1\"}\n",
+          "stdout": "{\"protocol\":1,\"version\":\"21.0.0\"}\n",
           "stderr": "",
           "exitCode": 0
         }
